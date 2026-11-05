@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 25% 97%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Industrial Indigo primary */
+    --primary: 234 60% 48%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 234 75% 65%;
+
+    /* Warm Machinery Amber accent */
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 215 20% 93%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 215 25% 92%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 28% 88%;
+    --input: 214 28% 88%;
+    --ring: 234 60% 48%;
+
+    --radius: 0.75rem;
+
+    --sidebar-bg: 222 47% 11%;
+    --sidebar-fg: 210 40% 98%;
+    --sidebar-border: 217 33% 18%;
+    --sidebar-active: 234 60% 48%;
+  }
+
+  .dark {
+    --background: 224 45% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 224 40% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 224 40% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Industrial Indigo primary in dark mode */
+    --primary: 234 75% 62%;
+    --primary-foreground: 224 45% 7%;
+    --primary-glow: 234 85% 72%;
+
+    /* Machinery Amber accent */
+    --secondary: 38 92% 52%;
+    --secondary-foreground: 224 45% 7%;
+
+    --muted: 220 30% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 220 30% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 28% 20%;
+    --input: 220 28% 20%;
+    --ring: 234 75% 62%;
+
+    --sidebar-bg: 224 48% 6%;
+    --sidebar-fg: 210 40% 98%;
+    --sidebar-border: 220 30% 15%;
+    --sidebar-active: 234 75% 62%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+
+
+/* Custom polished scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.45);
+}
