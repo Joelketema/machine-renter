@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { projectService } from "@/services/project/projectService";
 import { rentRequestService } from "@/services/rentRequest/rentRequestService";
@@ -64,23 +63,10 @@ export const useContractByRequest = (requestId?: number | string) =>
     enabled: Boolean(requestId),
   });
 
-// Contracts the API returns are filtered to the renter's own requests (it has returned others' before).
+// The renter's contracts, as the API returns them (it is responsible for scoping them to the renter).
 export const useOwnContracts = () => {
-  const contractsQuery = useMyContracts();
-  const requestsQuery = useMyRentRequests();
-  const contracts = useMemo(() => {
-    const ids = new Set((requestsQuery.data || []).map((r) => r.id));
-    return (contractsQuery.data || []).filter((c) => c.request?.id && ids.has(c.request.id));
-  }, [contractsQuery.data, requestsQuery.data]);
-  return {
-    contracts,
-    isLoading: contractsQuery.isLoading || requestsQuery.isLoading,
-    isError: contractsQuery.isError || requestsQuery.isError,
-    refetch: () => {
-      contractsQuery.refetch();
-      requestsQuery.refetch();
-    },
-  };
+  const { data = [], isLoading, isError, refetch } = useMyContracts();
+  return { contracts: data, isLoading, isError, refetch: () => void refetch() };
 };
 
 // Payment terms from the API, or the built-in list if it's unavailable.

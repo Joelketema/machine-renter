@@ -89,8 +89,7 @@ export const RequestDetailPage: React.FC = () => {
   const items = request.items || [];
   const editable = canEditRequest(request.lastStatus);
   const isDraft = (request.lastStatus || "DRAFT") === "DRAFT";
-  // Only trust a contract that points back at this request.
-  const ownContract = contract && contract.request?.id === request.id ? contract : null;
+  const ownContract = contract?.id ? contract : null;
   const cancellable = canCancelRequest(request.lastStatus);
   const services = SERVICE_FIELDS.filter((f) => request[f]).map((f) => r[f]);
   const history = [...(request.statuses || [])].sort((a, b) =>

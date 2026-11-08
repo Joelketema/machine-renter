@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { ConfirmationModal } from "@/components/common/ConfirmationModal";
 import { ContractStatusBadge, RequestStatusBadge } from "@/components/requests/StatusBadge";
 import { useLanguage } from "@/context/LanguageContext";
-import { useApproveContract, useContractDetail, useMyRentRequests } from "@/services/api/queries/useRentRequestQueries";
+import { useApproveContract, useContractDetail } from "@/services/api/queries/useRentRequestQueries";
 import { contractTotal, formatDate, formatMoney, itemLabel } from "@/utils/requestItems";
 import { extractErrorMessage } from "@/utils/errors";
 
@@ -38,16 +38,12 @@ export const ContractDetailPage: React.FC = () => {
   const d = t.contracts.detail;
   const r = t.auth.register;
   const { data: contract, isLoading, isError } = useContractDetail(id);
-  const { data: requests = [], isLoading: isLoadingRequests } = useMyRentRequests();
   const approveMutation = useApproveContract();
   const [isApproveOpen, setIsApproveOpen] = useState(false);
 
-  if (isLoading || isLoadingRequests) return <LoadingSpinner message={r.loading} />;
+  if (isLoading) return <LoadingSpinner message={r.loading} />;
 
-  // Only show contracts for the renter's own requests.
-  const isOwn = Boolean(contract?.request?.id && requests.some((rq) => rq.id === contract.request?.id));
-
-  if (isError || !contract || !isOwn) {
+  if (isError || !contract) {
     return (
       <div className="space-y-4">
         <Link to="/contracts" className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-foreground">
