@@ -76,3 +76,103 @@ export interface RentalRequestCreatePayload {
   pricingScheme?: "FIXED" | "CUSTOMER" | "NEGOTIABLE";
   uuid?: string;
 }
+
+// ---------- Responses (RentalRequestDto and friends) ----------
+
+export const RENT_REQUEST_STATUSES = [
+  "DRAFT",
+  "QUOTATION_PENDING",
+  "QUOTED",
+  "AWAITING_APPROVAL",
+  "CONFIRMED",
+  "CONTRACT_APPROVED",
+  "SCHEDULED",
+  "READY_FOR_DISPATCH",
+  "DISPATCHED",
+  "ON_SITE",
+  "EXTENSION_REQUESTED",
+  "EXTENDED",
+  "RETURN_SCHEDULED",
+  "RETURNED",
+  "INSPECTION_PENDING",
+  "COMPLETED",
+  "CANCELLED",
+  "REJECTED",
+] as const;
+export type RentRequestStatus = (typeof RENT_REQUEST_STATUSES)[number];
+
+export interface Project {
+  id: number;
+  name: string;
+  description?: string | null;
+  country?: string | null;
+  region?: string | null;
+  woreda?: string | null;
+  city?: string | null;
+  completed?: boolean | null;
+  startedDate?: string | null;
+  terminatedDate?: string | null;
+}
+
+// POST project/create (ProjectCreateModel)
+export interface CreateProjectPayload {
+  name: string;
+  description?: string;
+  country: string;
+  region: string;
+  woreda?: string;
+  city?: string;
+  renterId?: number;
+  startedDate?: string;
+}
+
+export interface RentRequestItem {
+  id: number;
+  uuid?: string;
+  subClassification?: {
+    id: number;
+    name: string;
+    classification?: { id: number; name: string; isoName?: string | null } | null;
+  } | null;
+  // null = any model of that type
+  machineModel?: { id: number; name: string; description?: string | null } | null;
+  quantity: number;
+  durationType?: string | null;
+  durationValue?: number | null;
+  durationUnit?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  flexibleEndDate?: boolean | null;
+  billingUnit?: string | null;
+  shiftType?: string | null;
+  workingHoursPerDay?: number | null;
+  expectedStartDate?: string | null;
+  expectedEndDate?: string | null;
+  remarks?: string | null;
+  contracted?: boolean | null;
+}
+
+export interface RentRequestStatusEntry {
+  id: number;
+  status: string;
+  remark?: string | null;
+  createDateTime?: string | null;
+}
+
+export interface RentRequest {
+  id: number;
+  uuid?: string;
+  project?: Project | null;
+  purpose?: string | null;
+  specialInstructions?: string | null;
+  paymentTerm?: string | null;
+  lastStatus?: string | null;
+  requiresOperator?: boolean | null;
+  operatorFoodProvided?: boolean | null;
+  operatorResidentProvided?: boolean | null;
+  fuelProvided?: boolean | null;
+  transportationRequired?: boolean | null;
+  paymentOption?: string | null;
+  items?: RentRequestItem[] | null;
+  statuses?: RentRequestStatusEntry[] | null;
+}

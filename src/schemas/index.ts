@@ -160,6 +160,44 @@ export const renterRegisterSchema = z
 export type RenterRegisterFormData = z.infer<typeof renterRegisterSchema>;
 export type RegisterRequestItemFormData = z.infer<typeof registerRequestItemSchema>;
 
+// New request from inside the portal (the renter is already signed in).
+export const createRequestSchema = z
+  .object({
+    projectMode: z.enum(["existing", "new"]),
+    projectId: z.string(),
+    projectName: z.string(),
+    projectDescription: z.string(),
+    projectRegion: z.string(),
+    projectCity: z.string(),
+    projectWoreda: z.string(),
+    purpose: z.string(),
+    specialInstructions: z.string(),
+    paymentTerm: z.string(),
+    requiresOperator: z.boolean(),
+    operatorFoodProvided: z.boolean(),
+    operatorResidentProvided: z.boolean(),
+    fuelProvided: z.boolean(),
+    transportationRequired: z.boolean(),
+    items: z.array(registerRequestItemSchema).min(1, "addMachine"),
+  })
+  .superRefine((d, ctx) => {
+    if (d.projectMode === "existing" && !d.projectId)
+      ctx.addIssue({ code: "custom", message: "chooseProject", path: ["projectId"] });
+    if (d.projectMode === "new") {
+      if (d.projectName.trim().length < 2)
+        ctx.addIssue({ code: "custom", message: "projectNameRequired", path: ["projectName"] });
+      if (!d.projectRegion) ctx.addIssue({ code: "custom", message: "required", path: ["projectRegion"] });
+    }
+    if (d.purpose.trim().length < 2)
+      ctx.addIssue({ code: "custom", message: "purposeRequired", path: ["purpose"] });
+  });
+
+export type CreateRequestFormData = z.infer<typeof createRequestSchema>;
+
+// "Add machine" on an existing request: one row.
+export const addRequestItemSchema = z.object({ items: z.array(registerRequestItemSchema).length(1) });
+export type AddRequestItemFormData = z.infer<typeof addRequestItemSchema>;
+
 export const confirmMobileSchema = z.object({
   mobile: z.string().min(9, "Phone number is required"),
   otp: z

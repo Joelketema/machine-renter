@@ -3,11 +3,12 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useFieldArray, useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AuthLayout } from "@/components/layout/AuthLayout";
-import { RequestItemFields, fieldClass } from "@/components/register/RequestItemFields";
+import { RequestItemFields, fieldClass, itemFormBindings } from "@/components/register/RequestItemFields";
 import { useLanguage } from "@/context/LanguageContext";
-import { renterRegisterSchema, RenterRegisterFormData, RegisterRequestItemFormData } from "@/schemas";
+import { renterRegisterSchema, RenterRegisterFormData } from "@/schemas";
 import { RenterRegisterPayload } from "@/types/account";
-import { PAYMENT_TERMS, RentalRequestCreatePayload, RentalRequestItemPayload } from "@/types/rentRequest";
+import { PAYMENT_TERMS, RentalRequestCreatePayload } from "@/types/rentRequest";
+import { emptyItem, newUuid, toItemPayload } from "@/utils/requestItems";
 import { useRenterRegisterMutation } from "@/services/api/mutations/useAuthMutations";
 import { usePublicMachineModels, usePublicSubClassifications } from "@/services/api/queries/useCatalogQueries";
 import { ETHIOPIAN_REGIONS } from "@/utils/regions";
@@ -15,74 +16,7 @@ import { User, Phone, MapPin, ArrowRight, Loader2, Plus, ClipboardList, Truck, W
 import { toast } from "sonner";
 import { extractErrorMessage } from "@/utils/errors";
 
-const newUuid = () =>
-  typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-        const r = (Math.random() * 16) | 0;
-        return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
-      });
-
-const todayISO = () => new Date().toISOString().slice(0, 10);
-
-const HOURS_BY_SHIFT: Record<string, number> = {
-  SINGLE_SHIFT: 8,
-  DOUBLE_SHIFT: 16,
-  TRIPLE_SHIFT: 24,
-  CONTINUOUS_24_HOUR: 24,
-};
-
-const daysBetween = (start: string, end: string) =>
-  Math.round((new Date(end).getTime() - new Date(start).getTime()) / 86_400_000) + 1;
-
-const emptyItem = (subClassificationId = "", machineModelId = ""): RegisterRequestItemFormData => ({
-  category: "",
-  subClassificationId,
-  machineModelId,
-  quantity: "1",
-  billingUnit: "PER_DAY",
-  shiftType: "SINGLE_SHIFT",
-  expectedStartDate: todayISO(),
-  expectedEndDate: "",
-  endDateUnknown: false,
-  remarks: "",
-});
-
-const toItemPayload = (i: RegisterRequestItemFormData): RentalRequestItemPayload => {
-  const hasEnd = !i.endDateUnknown && Boolean(i.expectedEndDate);
-  return {
-    subClassificationId: Number(i.subClassificationId),
-    machineModelId: i.machineModelId ? Number(i.machineModelId) : null,
-    quantity: Number(i.quantity),
-    billingUnit: i.billingUnit,
-    rentalDuration: hasEnd
-      ? {
-          durationType: "FIXED",
-          value: daysBetween(i.expectedStartDate, i.expectedEndDate),
-          unit: "DAY",
-          startDate: i.expectedStartDate,
-          endDate: i.expectedEndDate,
-          flexibleEndDate: false,
-        }
-      : { durationType: "OPEN_ENDED", startDate: i.expectedStartDate, flexibleEndDate: true },
-    operatingCondition: {
-      shiftType: i.shiftType,
-      workingHoursPerDay: HOURS_BY_SHIFT[i.shiftType],
-    },
-    expectedStartDate: i.expectedStartDate,
-    expectedEndDate: hasEnd ? i.expectedEndDate : undefined,
-    remarks: i.remarks.trim() || undefined,
-    uuid: newUuid(),
-  };
-};
-
-const SERVICE_FIELDS = [
-  "requiresOperator",
-  "operatorFoodProvided",
-  "operatorResidentProvided",
-  "fuelProvided",
-  "transportationRequired",
-] as const;
+import { SERVICE_FIELDS } from "@/utils/requestItems";
 
 const SectionTitle: React.FC<{ icon: React.ReactNode; title: string; badge?: string }> = ({ icon, title, badge }) => (
   <div className="flex items-center justify-between pb-1 border-b border-border">
@@ -398,10 +332,7 @@ export const RegisterPage: React.FC = () => {
                 <RequestItemFields
                   key={field.id}
                   index={index}
-                  control={control}
-                  register={register}
-                  setValue={setValue}
-                  errors={errors}
+                  {...itemFormBindings(control, register, setValue, errors)}
                   subClassifications={subClassifications}
                   models={models}
                   isLoadingTypes={isLoadingTypes}

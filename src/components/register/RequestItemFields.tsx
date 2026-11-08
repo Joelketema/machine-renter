@@ -2,7 +2,25 @@ import React, { useMemo } from "react";
 import { Control, FieldErrors, UseFormRegister, UseFormSetValue, useWatch } from "react-hook-form";
 import { Trash2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { RenterRegisterFormData } from "@/schemas";
+import { RegisterRequestItemFormData } from "@/schemas";
+
+// Any form with an `items` array of request rows (registration, new request, add machine).
+export type ItemsForm = { items: RegisterRequestItemFormData[] };
+
+// react-hook-form types don't narrow to a sub-shape, so bigger forms pass their bindings through this.
+export function itemFormBindings<T extends ItemsForm>(
+  control: Control<T>,
+  register: UseFormRegister<T>,
+  setValue: UseFormSetValue<T>,
+  errors: FieldErrors<T>
+) {
+  return {
+    control: control as unknown as Control<ItemsForm>,
+    register: register as unknown as UseFormRegister<ItemsForm>,
+    setValue: setValue as unknown as UseFormSetValue<ItemsForm>,
+    errors: errors as unknown as FieldErrors<ItemsForm>,
+  };
+}
 import { PublicMachineModel, PublicSubClassification } from "@/services/catalog/catalogService";
 import { BILLING_UNITS, SHIFT_TYPES } from "@/types/rentRequest";
 
@@ -22,10 +40,10 @@ export const titleCase = (value?: string | null) =>
 
 interface RequestItemFieldsProps {
   index: number;
-  control: Control<RenterRegisterFormData>;
-  register: UseFormRegister<RenterRegisterFormData>;
-  setValue: UseFormSetValue<RenterRegisterFormData>;
-  errors: FieldErrors<RenterRegisterFormData>;
+  control: Control<ItemsForm>;
+  register: UseFormRegister<ItemsForm>;
+  setValue: UseFormSetValue<ItemsForm>;
+  errors: FieldErrors<ItemsForm>;
   subClassifications: PublicSubClassification[];
   models: PublicMachineModel[];
   isLoadingTypes: boolean;
