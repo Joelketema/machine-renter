@@ -88,6 +88,16 @@ const translations = {
       requestsDesc: "Machine requests you have sent",
       contractsDesc: "Your current and past rentals",
       reportsDesc: "Rental and spending summary",
+      whatMakesUsDifferent: "What Makes Us Different",
+      ourBenefits: "Renter Benefits",
+      whyFetanTitle: "Get the machines your project needs, on time",
+      whyFetanDesc:
+        "Send one request and verified machine owners send you their quotes. Compare them and choose the best offer.",
+      viewBenefits: "View Renter Benefits",
+      splashWelcomeBadge: "Welcome to Fetann Machine",
+      splashDismiss: "Explore Dashboard",
+      splashRequestFirst: "Request Your First Machine",
+      requestMachines: "Request Machines",
     },
     projects: {
       title: "My Projects",
@@ -534,6 +544,16 @@ const translations = {
       requestsDesc: "የላኳቸው የማሽን ጥያቄዎች",
       contractsDesc: "አሁን ያሉና ያለፉ ኪራዮች",
       reportsDesc: "የኪራይና የወጪ ማጠቃለያ",
+      whatMakesUsDifferent: "የእኛ ልዩ ጥቅሞች",
+      ourBenefits: "የተከራዮች ጥቅሞች",
+      whyFetanTitle: "ፕሮጀክትዎ የሚፈልጋቸውን ማሽኖች በሰዓቱ ያግኙ",
+      whyFetanDesc:
+        "አንድ ጥያቄ ይላኩ፤ የተረጋገጡ የማሽን ባለቤቶች የዋጋ ማቅረቢያቸውን ይልኩልዎታል። አወዳድረው የተሻለውን ይምረጡ።",
+      viewBenefits: "የተከራይ ጥቅሞችን ይመልከቱ",
+      splashWelcomeBadge: "እንኳን ወደ ፈጣን ማሽን በደህና መጡ",
+      splashDismiss: "ዳሽቦርድ እይ",
+      splashRequestFirst: "የመጀመሪያ ማሽንዎን ይጠይቁ",
+      requestMachines: "ማሽን ጠይቅ",
     },
     projects: {
       title: "የእኔ ፕሮጀክቶች",

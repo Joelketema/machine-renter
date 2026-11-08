@@ -1,5 +1,5 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Building2,
   ShieldCheck,
@@ -12,9 +12,13 @@ import {
   BarChart3,
   ChevronRight,
   LucideIcon,
+  Sparkles,
+  Plus,
 } from "lucide-react";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { SupportBubble } from "@/components/support/SupportBubble";
+import { BenefitsModal } from "@/components/dashboard/BenefitsModal";
+import { useMyRentRequests } from "@/services/api/queries/useRentRequestQueries";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGetMyAccountDetail } from "@/services/api/queries/useAccountQueries";
@@ -26,6 +30,8 @@ interface SectionLink {
   desc: string;
 }
 
+const SPLASH_KEY = "fetan_renter_seen_splash";
+
 export const DashboardPage: React.FC = () => {
   const { user } = useAuth();
   const { t } = useLanguage();
@@ -35,6 +41,32 @@ export const DashboardPage: React.FC = () => {
     refetch,
     isRefetching,
   } = useGetMyAccountDetail();
+  const navigate = useNavigate();
+  const { data: requests = [], isLoading: isLoadingRequests } = useMyRentRequests();
+  const [isBenefitsOpen, setIsBenefitsOpen] = useState(false);
+  const [isSplashOpen, setIsSplashOpen] = useState(false);
+
+  // Show the benefits once, the first time a renter opens the dashboard.
+  useEffect(() => {
+    if (isLoading) return;
+    try {
+      if (!localStorage.getItem(SPLASH_KEY)) setIsSplashOpen(true);
+    } catch {
+      // storage unavailable: skip the splash
+    }
+  }, [isLoading]);
+
+  const closeBenefits = () => {
+    if (isSplashOpen) {
+      try {
+        localStorage.setItem(SPLASH_KEY, "true");
+      } catch {
+        // ignore
+      }
+      setIsSplashOpen(false);
+    }
+    setIsBenefitsOpen(false);
+  };
 
   const displayName =
     account?.businessName?.trim() ||
@@ -122,6 +154,14 @@ export const DashboardPage: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
+              onClick={() => setIsBenefitsOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-border bg-card hover:bg-muted text-foreground transition-colors shadow-sm"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#f3b53f]" />
+              <span>{t.dashboard.whatMakesUsDifferent}</span>
+            </button>
+
+            <button
               onClick={() => refetch()}
               disabled={isRefetching}
               className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border border-border bg-card hover:bg-muted text-foreground transition-colors disabled:opacity-50"
@@ -139,9 +179,39 @@ export const DashboardPage: React.FC = () => {
               <Settings className="w-3.5 h-3.5" />
               <span>{t.dashboard.accountSettings}</span>
             </Link>
+
+            <Link
+              to="/requests/new"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold bg-primary text-white hover:bg-primary/90 transition-colors shadow-sm"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>{t.dashboard.requestMachines}</span>
+            </Link>
           </div>
         </div>
       </div>
+
+      {/* First-time renter callout (no requests yet) */}
+      {!isLoadingRequests && requests.length === 0 && (
+        <div className="p-4 sm:p-5 rounded-xl border border-primary/20 bg-primary/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 text-[#f3b53f]" />
+            </div>
+            <div>
+              <h3 className="text-xs sm:text-sm font-bold text-foreground">{t.dashboard.whyFetanTitle}</h3>
+              <p className="text-xs text-muted-foreground mt-0.5 max-w-2xl leading-relaxed">{t.dashboard.whyFetanDesc}</p>
+            </div>
+          </div>
+          <button
+            onClick={() => setIsBenefitsOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-card border border-border hover:bg-muted text-foreground shrink-0 transition-colors shadow-sm"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#f3b53f]" />
+            <span>{t.dashboard.viewBenefits}</span>
+          </button>
+        </div>
+      )}
 
       {/* Section shortcuts */}
       <div className="grid gap-4 sm:grid-cols-2">
@@ -169,6 +239,13 @@ export const DashboardPage: React.FC = () => {
           );
         })}
       </div>
+
+      <BenefitsModal
+        isOpen={isBenefitsOpen || isSplashOpen}
+        isSplash={isSplashOpen}
+        onClose={closeBenefits}
+        onRegisterClick={() => navigate("/requests/new")}
+      />
 
       {/* Floating support chat (mobile only) */}
       <SupportBubble />
