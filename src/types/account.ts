@@ -1,3 +1,4 @@
+import { RentalRequestCreatePayload } from "./rentRequest";
 export interface StaffAccount {
   id: number | string;
   employeeId: string;
@@ -109,20 +110,19 @@ export interface CreateOwnerPayload {
   tin?: string;
 }
 
+// POST public/accounts/renter/register (RenterAccountCreateModel).
+// `request` is optional: a renter can register and submit a rental request in one call.
 export interface RenterRegisterPayload {
   username: string;
   mobile: string;
-  businessName?: string;
-  tin?: string;
-  businessType?: string;
-  organizationType?: string;
-  businessSector?: string;
-  region?: string;
+  businessName: string;
+  region: string;
   city?: string;
-  woreda?: string;
   address?: string;
-  password?: string;
   email?: string;
+  // The spec still marks this required; renters sign in with OTP, so it's sent empty.
+  password: string;
+  request?: RentalRequestCreatePayload;
 }
 
 export interface ConfirmMobilePayload {

@@ -93,25 +93,72 @@ export type CreateOwnerFormData = z.infer<typeof createOwnerSchema>;
 export * from "./machineSchema";
 
 // Machine Renter Self-Registration Schema
-export const renterRegisterSchema = z.object({
-  username: z.string().min(3, "Username must be at least 3 characters").trim(),
-  mobile: z
-    .string()
-    .min(9, "Phone must be at least 9 digits")
-    .max(15, "Phone cannot exceed 15 digits")
-    .regex(/^\d+$/, "Phone must contain digits only without plus sign or spaces"),
-  businessName: z.string().optional(),
-  tin: z.string().optional(),
-  businessType: z.string().optional(),
-  organizationType: z.string().optional(),
-  businessSector: z.string().optional(),
-  region: z.string().optional(),
-  city: z.string().optional(),
-  woreda: z.string().optional(),
-  address: z.string().optional(),
-});
+// Error messages are keys into t.auth.register.errors so they show in the chosen language.
+const wholeNumber = (v: string) => /^\d+$/.test(v) && Number(v) > 0;
+
+export const registerRequestItemSchema = z
+  .object({
+    // Only narrows the machine type list; not sent to the API.
+    category: z.string(),
+    subClassificationId: z.string().min(1, "chooseType"),
+    // "" = any model of that type (sent as null)
+    machineModelId: z.string(),
+    quantity: z.string().refine(wholeNumber, "quantityInvalid"),
+    billingUnit: z.string().min(1, "required"),
+    shiftType: z.string().min(1, "required"),
+    expectedStartDate: z.string().min(1, "startRequired"),
+    expectedEndDate: z.string(),
+    // true = renter doesn't know the end date yet (sent as an open-ended rental)
+    endDateUnknown: z.boolean(),
+    remarks: z.string(),
+  })
+  .superRefine((i, ctx) => {
+    if (!i.endDateUnknown && !i.expectedEndDate) {
+      ctx.addIssue({ code: "custom", message: "endRequired", path: ["expectedEndDate"] });
+    }
+    if (!i.endDateUnknown && i.expectedEndDate && i.expectedStartDate && i.expectedEndDate < i.expectedStartDate) {
+      ctx.addIssue({ code: "custom", message: "endBeforeStart", path: ["expectedEndDate"] });
+    }
+  });
+
+export const renterRegisterSchema = z
+  .object({
+    username: z.string().trim().min(3, "usernameMin"),
+    mobile: z.string().trim().regex(/^\d{9,15}$/, "mobileInvalid"),
+    businessName: z.string().trim().min(2, "businessNameRequired"),
+    email: z.union([z.literal(""), z.string().trim().email("emailInvalid")]),
+    region: z.string().min(1, "required"),
+    city: z.string(),
+    address: z.string(),
+
+    includeRequest: z.boolean(),
+    projectName: z.string(),
+    projectDescription: z.string(),
+    projectRegion: z.string(),
+    projectCity: z.string(),
+    projectWoreda: z.string(),
+    purpose: z.string(),
+    specialInstructions: z.string(),
+    paymentTerm: z.string(),
+    requiresOperator: z.boolean(),
+    operatorFoodProvided: z.boolean(),
+    operatorResidentProvided: z.boolean(),
+    fuelProvided: z.boolean(),
+    transportationRequired: z.boolean(),
+    items: z.array(registerRequestItemSchema),
+  })
+  .superRefine((d, ctx) => {
+    if (!d.includeRequest) return;
+    if (d.projectName.trim().length < 2)
+      ctx.addIssue({ code: "custom", message: "projectNameRequired", path: ["projectName"] });
+    if (!d.projectRegion) ctx.addIssue({ code: "custom", message: "required", path: ["projectRegion"] });
+    if (d.purpose.trim().length < 2)
+      ctx.addIssue({ code: "custom", message: "purposeRequired", path: ["purpose"] });
+    if (d.items.length === 0) ctx.addIssue({ code: "custom", message: "addMachine", path: ["items"] });
+  });
 
 export type RenterRegisterFormData = z.infer<typeof renterRegisterSchema>;
+export type RegisterRequestItemFormData = z.infer<typeof registerRequestItemSchema>;
 
 export const confirmMobileSchema = z.object({
   mobile: z.string().min(9, "Phone number is required"),

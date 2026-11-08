@@ -29,11 +29,12 @@ export const authService = {
     return response.data;
   },
 
-  // 3. Renter Registration: POST public/accounts/register
+  // 3. Renter Registration: POST public/accounts/renter/register
+  //    The payload can carry a rental request, so registering and requesting machines is one call.
   register: async (payload: RenterRegisterPayload) => {
     const response = await apiClient<RenterRegisterPayload, any>({
       method: "POST",
-      url: "public/accounts/register",
+      url: "public/accounts/renter/register",
       data: payload,
     });
     return response.data;

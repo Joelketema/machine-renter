@@ -8,6 +8,8 @@ interface AuthLayoutProps {
   title: string;
   subtitle: string;
   leftPanel?: React.ReactNode;
+  // Wider single-column card, for long forms like registration.
+  wide?: boolean;
 }
 
 export const AuthLayout: React.FC<AuthLayoutProps> = ({
@@ -15,6 +17,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
   title,
   subtitle,
   leftPanel,
+  wide,
 }) => {
   const { lang, setLang, t } = useLanguage();
 
@@ -57,7 +60,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
 
       <div
         className={`w-full ${
-          leftPanel ? "max-w-5xl" : "max-w-md"
+          leftPanel ? "max-w-5xl" : wide ? "max-w-3xl" : "max-w-md"
         } mx-auto space-y-6 pt-12 sm:pt-0`}
       >
         {/* Brand header (shown above card when single column, or on mobile) */}
