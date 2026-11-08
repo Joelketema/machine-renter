@@ -1,16 +1,20 @@
 import React, { useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, X, Plus, Trash2, Loader2, Ban, Lock, RefreshCw } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft, X, Plus, Trash2, Loader2, Ban, Lock, RefreshCw, Pencil, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ConfirmationModal } from "@/components/common/ConfirmationModal";
 import { RequestStatusBadge } from "@/components/requests/StatusBadge";
 import { AddItemModal } from "@/components/requests/AddItemModal";
+import { RequestQuotes } from "@/components/requests/RequestQuotes";
+import { EditRequestModal } from "@/components/requests/EditRequestModal";
 import { fieldClass } from "@/components/register/RequestItemFields";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   useCancelRentRequest,
+  useContractByRequest,
+  useDeleteRentRequest,
   useRemoveRequestItem,
   useRentRequestDetail,
   useUpdateItemQuantity,
@@ -56,6 +60,11 @@ export const RequestDetailPage: React.FC = () => {
   const cancelMutation = useCancelRentRequest();
   const removeMutation = useRemoveRequestItem();
   const quantityMutation = useUpdateItemQuantity();
+  const deleteMutation = useDeleteRentRequest();
+  const { data: contract } = useContractByRequest(request?.id);
+  const navigate = useNavigate();
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isCancelOpen, setIsCancelOpen] = useState(false);
@@ -79,6 +88,9 @@ export const RequestDetailPage: React.FC = () => {
 
   const items = request.items || [];
   const editable = canEditRequest(request.lastStatus);
+  const isDraft = (request.lastStatus || "DRAFT") === "DRAFT";
+  // Only trust a contract that points back at this request.
+  const ownContract = contract && contract.request?.id === request.id ? contract : null;
   const cancellable = canCancelRequest(request.lastStatus);
   const services = SERVICE_FIELDS.filter((f) => request[f]).map((f) => r[f]);
   const history = [...(request.statuses || [])].sort((a, b) =>
@@ -113,6 +125,17 @@ export const RequestDetailPage: React.FC = () => {
       toast.error(extractErrorMessage(err, d.actionError));
     } finally {
       setRemoving(null);
+    }
+  };
+
+  const deleteRequest = async () => {
+    try {
+      await deleteMutation.mutateAsync(request.id);
+      toast.success(d.deletedToast);
+      navigate("/requests");
+    } catch (err) {
+      toast.error(extractErrorMessage(err, d.actionError));
+      setIsDeleteOpen(false);
     }
   };
 
@@ -160,7 +183,25 @@ export const RequestDetailPage: React.FC = () => {
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefetching ? "animate-spin" : ""}`} />
           </button>
-          {cancellable && (
+          {editable && (
+            <button
+              onClick={() => setIsEditOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-card text-xs font-semibold text-foreground hover:bg-muted"
+            >
+              <Pencil className="w-3.5 h-3.5" />
+              <span>{d.editDetails}</span>
+            </button>
+          )}
+          {isDraft && (
+            <button
+              onClick={() => setIsDeleteOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-destructive/30 text-destructive text-xs font-bold hover:bg-destructive/10"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>{d.deleteRequest}</span>
+            </button>
+          )}
+          {cancellable && !isDraft && (
             <button
               onClick={() => setIsCancelOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-destructive/30 text-destructive text-xs font-bold hover:bg-destructive/10"
@@ -171,6 +212,20 @@ export const RequestDetailPage: React.FC = () => {
           )}
         </div>
       </div>
+
+      {ownContract && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
+          <p className="flex items-center gap-2 text-xs font-semibold text-foreground">
+            <FileText className="w-4 h-4 text-emerald-600" /> {d.contractReady}
+          </p>
+          <Link
+            to={`/contracts/${ownContract.id}`}
+            className="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700"
+          >
+            {d.viewContract}
+          </Link>
+        </div>
+      )}
 
       {/* Details */}
       <Card title={d.project}>
@@ -275,6 +330,8 @@ export const RequestDetailPage: React.FC = () => {
         </ul>
       </Card>
 
+      <RequestQuotes request={request} hasContract={Boolean(ownContract)} />
+
       {/* History */}
       {history.length > 0 && (
         <Card title={d.history}>
@@ -295,6 +352,20 @@ export const RequestDetailPage: React.FC = () => {
         requestId={request.id}
         defaults={items[0]}
         onClose={() => setIsAddOpen(false)}
+      />
+
+      {isEditOpen && <EditRequestModal request={request} onClose={() => setIsEditOpen(false)} />}
+
+      <ConfirmationModal
+        isOpen={isDeleteOpen}
+        onClose={() => setIsDeleteOpen(false)}
+        onConfirm={deleteRequest}
+        title={d.deleteTitle}
+        description={d.deleteDesc}
+        confirmText={d.deleteRequest}
+        cancelText={t.projects.cancel}
+        variant="danger"
+        isLoading={deleteMutation.isPending}
       />
 
       <ConfirmationModal

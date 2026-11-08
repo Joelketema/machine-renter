@@ -106,16 +106,26 @@ export const statusTone = (status?: string | null): string => {
     case "CONTRACT_APPROVED":
     case "COMPLETED":
     case "RETURNED":
+    case "APPROVED":
+    case "PAID":
+    case "SELECTED":
+    case "CONTRACTED":
       return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20";
     case "CANCELLED":
     case "REJECTED":
+    case "SUSPENDED":
       return "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/20";
     case "QUOTATION_PENDING":
     case "AWAITING_APPROVAL":
     case "EXTENSION_REQUESTED":
     case "INSPECTION_PENDING":
+    case "PENDING_SELECTION":
+    case "PENDING_RENTER_APPROVAL":
+    case "PENDING_OWNER_APPROVAL":
+    case "INITIAL_DEPOSIT_PENDING":
       return "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20";
     case "DRAFT":
+    case "CREATED":
       return "bg-muted text-muted-foreground border-border";
     default:
       return "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20";
@@ -137,3 +147,20 @@ export const accountIdFromToken = (token?: string | null): number | undefined =>
   }
   return undefined;
 };
+
+export const formatMoney = (value?: number | null) =>
+  value === null || value === undefined || isNaN(Number(value))
+    ? "—"
+    : `ETB ${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+// A contract's total: the final price when set, else the approved or quoted total.
+export const contractTotal = (c: { pricing?: { finalAmount?: number | null } | null; totalApprovedPrice?: number | null; totalQuotationPrice?: number | null }) =>
+  c.pricing?.finalAmount ?? c.totalApprovedPrice ?? c.totalQuotationPrice ?? null;
+
+// "ADDIS_ABABA" and "Addis_Ababa" both come back from the API.
+export const regionName = (value: string | null | undefined, regions: { value: string; label: string }[]) =>
+  regions.find((r) => r.value.toLowerCase() === (value || "").toLowerCase())?.label || (value || "").replace(/_/g, " ");
+
+// Request statuses after which nothing more can be decided on quotes.
+const QUOTES_CLOSED = new Set(["CANCELLED", "REJECTED", "COMPLETED"]);
+export const canDecideQuotes = (status?: string | null) => !QUOTES_CLOSED.has(status || "");

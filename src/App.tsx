@@ -17,6 +17,7 @@ import { RequestsPage } from "@/pages/RequestsPage";
 import { CreateRequestPage } from "@/pages/requests/CreateRequestPage";
 import { RequestDetailPage } from "@/pages/requests/RequestDetailPage";
 import { ContractsPage } from "@/pages/ContractsPage";
+import { ContractDetailPage } from "@/pages/contracts/ContractDetailPage";
 import { ReportsPage } from "@/pages/ReportsPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
@@ -47,6 +48,7 @@ export const App: React.FC = () => {
             <Route path="/requests/new" element={<CreateRequestPage />} />
             <Route path="/requests/:id" element={<RequestDetailPage />} />
             <Route path="/contracts" element={<ContractsPage />} />
+            <Route path="/contracts/:id" element={<ContractDetailPage />} />
             <Route path="/reports" element={<ReportsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/profile" element={<SettingsPage />} />

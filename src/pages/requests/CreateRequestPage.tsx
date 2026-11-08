@@ -7,9 +7,9 @@ import { toast } from "sonner";
 import { RequestItemFields, fieldClass, itemFormBindings } from "@/components/register/RequestItemFields";
 import { useLanguage } from "@/context/LanguageContext";
 import { createRequestSchema, CreateRequestFormData } from "@/schemas";
-import { useCreateRentRequest, useMyProjects } from "@/services/api/queries/useRentRequestQueries";
+import { useCreateRentRequest, useMyProjects, usePaymentTerms } from "@/services/api/queries/useRentRequestQueries";
 import { usePublicMachineModels, usePublicSubClassifications } from "@/services/api/queries/useCatalogQueries";
-import { PAYMENT_TERMS, RentalRequestCreatePayload } from "@/types/rentRequest";
+import { RentalRequestCreatePayload } from "@/types/rentRequest";
 import { ETHIOPIAN_REGIONS } from "@/utils/regions";
 import { SERVICE_FIELDS, emptyItem, newUuid, toItemPayload } from "@/utils/requestItems";
 import { extractErrorMessage } from "@/utils/errors";
@@ -39,6 +39,7 @@ export const CreateRequestPage: React.FC = () => {
   const { data: subClassifications = [], isLoading: isLoadingTypes, isError: typesError } = usePublicSubClassifications();
   const { data: models = [] } = usePublicMachineModels();
   const mutation = useCreateRentRequest();
+  const paymentTerms = usePaymentTerms();
 
   const errorText = (key?: string) => (key ? (r.errors as Record<string, string>)[key] || key : undefined);
 
@@ -271,9 +272,9 @@ export const CreateRequestPage: React.FC = () => {
           <div className="space-y-1">
             <label className="text-xs font-medium text-foreground">{r.paymentTermLabel}</label>
             <select {...register("paymentTerm")} className={fieldClass}>
-              {PAYMENT_TERMS.map((p) => (
+              {paymentTerms.map((p) => (
                 <option key={p} value={p}>
-                  {r.paymentTerms[p]}
+                  {(r.paymentTerms as Record<string, string>)[p] || p}
                 </option>
               ))}
             </select>

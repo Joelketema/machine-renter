@@ -1,17 +1,18 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { FolderKanban, Plus, Search, MapPin, CalendarDays, ClipboardList, AlertCircle } from "lucide-react";
+import { FolderKanban, Plus, Search, MapPin, CalendarDays, ClipboardList, AlertCircle, Pencil } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
 import { EmptyState } from "@/components/common/EmptyState";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { CreateProjectModal } from "@/components/projects/CreateProjectModal";
+import { EditProjectModal } from "@/components/projects/EditProjectModal";
+import { Project } from "@/types/rentRequest";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMyProjects, useMyRentRequests } from "@/services/api/queries/useRentRequestQueries";
-import { formatDate } from "@/utils/requestItems";
+import { formatDate, regionName } from "@/utils/requestItems";
 import { ETHIOPIAN_REGIONS } from "@/utils/regions";
 
-const regionLabel = (value?: string | null) =>
-  ETHIOPIAN_REGIONS.find((r) => r.value === value)?.label || (value || "").replace(/_/g, " ");
+const regionLabel = (value?: string | null) => regionName(value, ETHIOPIAN_REGIONS);
 
 export const ProjectsPage: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -20,6 +21,7 @@ export const ProjectsPage: React.FC = () => {
   const { data: requests = [] } = useMyRentRequests();
   const [search, setSearch] = useState("");
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [editing, setEditing] = useState<Project | null>(null);
 
   const requestCount = useMemo(() => {
     const counts = new Map<number, number>();
@@ -84,6 +86,15 @@ export const ProjectsPage: React.FC = () => {
                 <div key={pr.id} className="rounded-xl border border-border bg-card p-4 flex flex-col gap-3">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="text-sm font-bold text-foreground line-clamp-2">{pr.name}</h3>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      onClick={() => setEditing(pr)}
+                      className="p-1.5 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+                      aria-label={p.edit}
+                      title={p.edit}
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                    </button>
                     <span
                       className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold border ${
                         pr.completed
@@ -93,6 +104,7 @@ export const ProjectsPage: React.FC = () => {
                     >
                       {pr.completed ? p.completed : p.active}
                     </span>
+                    </div>
                   </div>
                   {pr.description && <p className="text-xs text-muted-foreground line-clamp-2">{pr.description}</p>}
                   <div className="space-y-1 text-xs text-muted-foreground">
@@ -132,6 +144,7 @@ export const ProjectsPage: React.FC = () => {
       )}
 
       <CreateProjectModal isOpen={isCreateOpen} onClose={() => setIsCreateOpen(false)} />
+      {editing && <EditProjectModal project={editing} onClose={() => setEditing(null)} />}
     </div>
   );
 };

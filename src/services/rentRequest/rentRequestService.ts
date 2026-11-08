@@ -1,5 +1,5 @@
 import { apiClient } from "../api/apiClient";
-import { RentalRequestCreatePayload, RentalRequestItemPayload, RentRequest } from "@/types/rentRequest";
+import { RentalRequestCreatePayload, RentalRequestItemPayload, RentRequest, RequestUpdateProperty } from "@/types/rentRequest";
 
 const pageRequest = {
   pageNumber: 0,
@@ -77,5 +77,25 @@ export const rentRequestService = {
       true
     );
     return response.data;
+  },
+
+  // POST rent/request/update  { id, property, newValue }
+  update: async (id: number, property: RequestUpdateProperty, newValue: string): Promise<RentRequest> => {
+    const response = await apiClient<{ id: number; property: string; newValue: string }, RentRequest>(
+      { method: "POST", url: "rent/request/update", data: { id, property, newValue } },
+      true
+    );
+    return response.data;
+  },
+
+  // POST rent/request/delete/{id}
+  remove: async (id: number): Promise<void> => {
+    await apiClient<null, any>({ method: "POST", url: `rent/request/delete/${id}` }, true);
+  },
+
+  // GET rent/request/list/payment-terms (falls back to the built-in list)
+  getPaymentTerms: async (): Promise<string[]> => {
+    const response = await apiClient<null, any>({ method: "GET", url: "rent/request/list/payment-terms" }, true);
+    return Array.isArray(response.data) ? response.data : [];
   },
 };

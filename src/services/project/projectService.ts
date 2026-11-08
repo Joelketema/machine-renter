@@ -33,4 +33,18 @@ export const projectService = {
     );
     return response.data;
   },
+
+  // POST project/{id}/update/{property}/{newValue}  (no body)
+  // Properties: name, description, country, region, woreda, city, completed, startedDate, terminatedDate
+  update: async (id: number, property: string, newValue: string): Promise<Project> => {
+    const response = await apiClient<null, Project>(
+      {
+        method: "POST",
+        url: `project/${id}/update/${encodeURIComponent(property)}/${encodeURIComponent(newValue)}`,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      },
+      true
+    );
+    return response.data;
+  },
 };

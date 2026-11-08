@@ -176,3 +176,88 @@ export interface RentRequest {
   items?: RentRequestItem[] | null;
   statuses?: RentRequestStatusEntry[] | null;
 }
+
+// ---------- Quotations and contracts ----------
+
+export const QUOTATION_STATUSES = ["PENDING_SELECTION", "SELECTED", "CONTRACTED", "CANCELLED", "REJECTED"] as const;
+
+export const CONTRACT_STATUSES = [
+  "CREATED",
+  "PENDING_RENTER_APPROVAL",
+  "PENDING_OWNER_APPROVAL",
+  "INITIAL_DEPOSIT_PENDING",
+  "APPROVED",
+  "IN_OPERATION",
+  "COMPLETED",
+  "PAID",
+  "SUSPENDED",
+  "CANCELLED",
+] as const;
+
+export interface Quotation {
+  id: number;
+  quotationPrice?: number | null;
+  totalQuotationPrice?: number | null;
+  remarks?: string | null;
+  status?: string | null;
+  selected?: boolean | null;
+  locked?: boolean | null;
+  requestItem?: RentRequestItem | null;
+}
+
+export interface AppliedPriceRule {
+  rule?: { id: number; name?: string | null; code?: string | null; operation?: string | null } | null;
+  appliedAmount?: number | null;
+  ruleNetAmount?: number | null;
+}
+
+export interface ContractPricing {
+  originalAmount?: number | null;
+  finalAmount?: number | null;
+  appliedRule?: AppliedPriceRule[] | null;
+}
+
+export interface ContractItem {
+  id: number;
+  item?: RentRequestItem | null;
+  quotation?: Quotation | null;
+  statuses?: { id: number; status: string; remark?: string | null; dateCreated?: string | null }[] | null;
+}
+
+export interface ContractPaymentOrder {
+  id: number;
+  dueAmount?: number | null;
+  paymentDate?: string | null;
+  paymentType?: string | null;
+  status?: string | null;
+  remark?: string | null;
+}
+
+export interface Contract {
+  id: number;
+  request?: RentRequest | null;
+  projectName?: string | null;
+  contractDescription?: string | null;
+  documentNumber?: string | null;
+  signedDate?: string | null;
+  currentStatus?: string | null;
+  finalPriceSet?: boolean | null;
+  totalQuotationPrice?: number | null;
+  totalApprovedPrice?: number | null;
+  totalPaidInvoice?: number | null;
+  totalPendingInvoice?: number | null;
+  pricing?: ContractPricing | null;
+  items?: ContractItem[] | null;
+  paymentOrders?: ContractPaymentOrder[] | null;
+}
+
+// Property names accepted by POST rent/request/update (from GET rent/request/list/properties).
+export type RequestUpdateProperty =
+  | "purpose"
+  | "specialInstruction"
+  | "paymentTerm"
+  | "requireOperator"
+  | "operatorFoodProvide"
+  | "operatorResidentProvided"
+  | "fuelProvided"
+  | "transportationRequired";
