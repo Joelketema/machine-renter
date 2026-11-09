@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { extractErrorMessage } from "@/utils/errors";
+import { belongsElsewhere, readLoginSession, redirectToPortal } from "@/utils/portalAuth";
 
 export const OtpPage: React.FC = () => {
   const { preAuthJwtToken, tempEmail, login } = useAuth();
@@ -77,10 +78,19 @@ export const OtpPage: React.FC = () => {
       }
 
       if (finalToken) {
+        // LoginResponse (218): send owners, renters and suppliers to their own portal.
+        const session = readLoginSession(resData);
+        if (belongsElsewhere(session)) {
+          const portal = t.auth.otp.portalNames[session.accountType];
+          toast.success(t.auth.otp.redirectToast.split("{portal}").join(portal));
+          redirectToPortal(session, displayAccount);
+          return;
+        }
+
         if (!user) {
           user = {
-            name: displayAccount,
-            email: displayAccount,
+            name: session?.username || displayAccount,
+            email: session?.username || displayAccount,
             role: "admin" as const,
             avatar: "/logo_mac.png",
           };

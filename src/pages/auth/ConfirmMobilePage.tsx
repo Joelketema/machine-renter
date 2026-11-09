@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { extractErrorMessage } from "@/utils/errors";
+import { useAuth } from "@/context/AuthContext";
+import { belongsElsewhere, readLoginSession, redirectToPortal } from "@/utils/portalAuth";
 
 export const ConfirmMobilePage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -26,6 +28,7 @@ export const ConfirmMobilePage: React.FC = () => {
   }>();
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const { login } = useAuth();
 
   const initialMobile =
     paramMobile ||
@@ -38,6 +41,31 @@ export const ConfirmMobilePage: React.FC = () => {
   const autoSubmittedRef = useRef(false);
 
   const confirmMutation = useConfirmMobileMutation();
+
+  // After a confirmed mobile the API may sign the account in (LoginResponse, 218).
+  const finishConfirm = (resData: any) => {
+    localStorage.removeItem("zmachineRenter_tempMobile");
+    const session = readLoginSession(resData);
+    if (belongsElsewhere(session)) {
+      const portal = t.auth.otp.portalNames[session.accountType];
+      toast.success(t.auth.otp.redirectToast.split("{portal}").join(portal));
+      redirectToPortal(session);
+      return;
+    }
+    if (session) {
+      login(session.jwtToken, {
+        name: session.username || "Fetann Machine",
+        email: session.username || "",
+        role: "admin",
+        avatar: "/logo_mac.png",
+      });
+      toast.success(t.auth.otp.successToast);
+      navigate("/", { replace: true });
+      return;
+    }
+    toast.success(t.auth.confirmMobile.successToast);
+    navigate("/login");
+  };
   const generateOtpMutation = useGenerateMobileOtpMutation();
 
   const {
@@ -77,11 +105,7 @@ export const ConfirmMobilePage: React.FC = () => {
           mobile: initialMobile.trim(),
           otp: initialOtp.trim(),
         })
-        .then(() => {
-          localStorage.removeItem("zmachineRenter_tempMobile");
-          toast.success(t.auth.confirmMobile.successToast);
-          navigate("/login");
-        })
+        .then(finishConfirm)
         .catch((err: any) => {
           console.error("Auto mobile confirm error:", err);
           const msg = extractErrorMessage(err, t.auth.confirmMobile.errorToast);
@@ -118,13 +142,11 @@ export const ConfirmMobilePage: React.FC = () => {
 
   const onSubmit = async (data: ConfirmMobileFormData) => {
     try {
-      await confirmMutation.mutateAsync({
+      const resData = await confirmMutation.mutateAsync({
         mobile: data.mobile.trim(),
         otp: data.otp.trim(),
       });
-      localStorage.removeItem("zmachineRenter_tempMobile");
-      toast.success(t.auth.confirmMobile.successToast);
-      navigate("/login");
+      finishConfirm(resData);
     } catch (err: any) {
       console.error("Mobile confirm error:", err);
       const msg = extractErrorMessage(err, t.auth.confirmMobile.errorToast);

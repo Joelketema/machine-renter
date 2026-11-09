@@ -9,6 +9,7 @@ import { LoginPage } from "@/pages/auth/LoginPage";
 import { OtpPage } from "@/pages/auth/OtpPage";
 import { RegisterPage } from "@/pages/auth/RegisterPage";
 import { ConfirmMobilePage } from "@/pages/auth/ConfirmMobilePage";
+import { HandoffPage } from "@/pages/auth/HandoffPage";
 
 // Renter pages
 import { DashboardPage } from "@/pages/DashboardPage";
@@ -35,6 +36,7 @@ export const App: React.FC = () => {
         </Route>
 
         {/* Direct SMS Link Confirmation Routes (accessible even if logged in) */}
+        <Route path="/auth/handoff" element={<HandoffPage />} />
         <Route path="/smsConfirm/:mobile/:otp" element={<ConfirmMobilePage />} />
         <Route path="/smsConfirm/:mobile" element={<ConfirmMobilePage />} />
         <Route path="/confirm-mobile/:mobile/:otp" element={<ConfirmMobilePage />} />
