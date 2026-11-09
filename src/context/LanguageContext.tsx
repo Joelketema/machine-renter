@@ -379,6 +379,7 @@ const translations = {
     },
     auth: {
       footerNote: "Fetann Machine — Machine Renter Portal",
+      backToSite: "Back to fetann.com",
       login: {
         title: "Machine Renter Sign In",
         subtitle: "Enter your registered Mobile or Email to receive a security OTP.",
@@ -945,6 +946,7 @@ const translations = {
     },
     auth: {
       footerNote: "ፈጣን ማሽን — የማሽን ተከራዮች መግቢያ",
+      backToSite: "ወደ fetann.com ተመለስ",
       login: {
         title: "የማሽን ተከራይ መግቢያ",
         subtitle: "የማረጋገጫ ኮድ (OTP) ለመቀበል የተመዘገቡበትን የተጠቃሚ ስም ያስገቡ።",

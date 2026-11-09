@@ -1,7 +1,10 @@
 import React from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useLanguage } from "@/context/LanguageContext";
-import { Shield, Globe } from "lucide-react";
+import { Shield, Globe, ArrowLeft } from "lucide-react";
+
+// Public landing site the portals link back to.
+const LANDING_URL = import.meta.env.VITE_LANDING_URL || "https://fetann.com";
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -23,6 +26,16 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col justify-center items-center p-4 sm:p-6 font-sans relative">
+      {/* Back to the public site, top-left */}
+      <a
+        href={LANDING_URL}
+        className="absolute top-5 left-5 z-10 inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground transition-colors"
+      >
+        <ArrowLeft className="w-3.5 h-3.5" />
+        <span className="hidden sm:inline">{t.auth.backToSite}</span>
+        <span className="sm:hidden">fetann.com</span>
+      </a>
+
       {/* Language switcher & Theme toggle top-right */}
       <div className="absolute top-5 right-5 flex items-center gap-2 z-10">
         <div
