@@ -10,6 +10,9 @@ const translations = {
       clientApp: "Client App",
       active: "Active",
       signOut: "Sign out",
+      signOutConfirmTitle: "Sign out?",
+      signOutConfirmDesc: "You'll need a new code sent to your phone to sign back in to the Renter portal.",
+      signOutConfirmBtn: "Sign out",
     },
     support: {
       nav: "Support",
@@ -577,6 +580,9 @@ const translations = {
       clientApp: "የደንበኛ መተግበሪያ",
       active: "ንቁ",
       signOut: "ውጣ",
+      signOutConfirmTitle: "መውጣት ይፈልጋሉ?",
+      signOutConfirmDesc: "ወደ ተከራይ መግቢያው ተመልሰው ለመግባት ወደ ስልክዎ አዲስ ኮድ ያስፈልግዎታል።",
+      signOutConfirmBtn: "ውጣ",
     },
     support: {
       nav: "እገዛ",
