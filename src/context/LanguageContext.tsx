@@ -39,6 +39,8 @@ const translations = {
       greeting: "Hello! Welcome to Fetann Machine support. How can we help you with your rentals or account today?",
       agentReply: "Thank you! We've received your request. Our support team will review it and get back to you shortly.",
       openFullModal: "Open full support form",
+      telegram: "Chat with us on Telegram",
+      orSendMessage: "Or send us a message here",
     },
     nav: {
       dashboard: "Dashboard",
@@ -611,6 +613,8 @@ const translations = {
       greeting: "ሰላም! ወደ ፈጣን ማሽን የድጋፍ አገልግሎት እንኳን በደህና መጡ። በኪራይዎ ወይም በመለያዎ ላይ እንዴት ልንረዳዎ እንችላለን?",
       agentReply: "እናመሰግናለን! መልዕክትዎ ደርሶናል። የድጋፍ ቡድናችን ተመልክቶ በቅርቡ ምላሽ ይሰጥዎታል።",
       openFullModal: "ሙሉውን የድጋፍ ቅጽ ክፈት",
+      telegram: "በቴሌግራም ያግኙን",
+      orSendMessage: "ወይም እዚህ መልዕክት ይላኩልን",
     },
     nav: {
       dashboard: "ዳሽቦርድ",

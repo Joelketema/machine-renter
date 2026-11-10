@@ -6,6 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useSendSupportMessageMutation } from "@/services/api/mutations/useSupportMutations";
 import { SUPPORT_CATEGORIES } from "@/services/support/supportService";
 import { extractErrorMessage } from "@/utils/errors";
+import { TelegramLink } from "@/components/support/TelegramLink";
 
 interface SupportModalProps {
   isOpen: boolean;
@@ -89,6 +90,11 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
           {/* Body */}
           <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
+            <TelegramLink label={s.telegram} />
+            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+              {s.orSendMessage}
+            </p>
+
             <div className="space-y-1.5">
               <label htmlFor="support-category" className="text-xs font-semibold text-foreground">
                 {s.category}

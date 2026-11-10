@@ -15,6 +15,7 @@ import {
 import { useSendSupportMessageMutation } from "@/services/api/mutations/useSupportMutations";
 import { SupportModal } from "@/components/support/SupportModal";
 import { extractErrorMessage } from "@/utils/errors";
+import { TELEGRAM_URL, TelegramIcon } from "@/components/support/TelegramLink";
 
 interface ChatMessage {
   id: string;
@@ -139,6 +140,16 @@ export const SupportBubble: React.FC<{ className?: string }> = ({
               </div>
 
               <div className="flex items-center gap-1">
+                <a
+                  href={TELEGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                  title={s.telegram}
+                  aria-label={s.telegram}
+                >
+                  <TelegramIcon className="w-4 h-4" />
+                </a>
                 <button
                   type="button"
                   onClick={handleOpenFullModal}
