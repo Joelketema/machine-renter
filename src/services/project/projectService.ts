@@ -35,7 +35,7 @@ export const projectService = {
   },
 
   // POST project/{id}/update/{property}/{newValue}  (no body)
-  // Properties: name, description, country, region, woreda, city, completed, startedDate, terminatedDate
+  // Properties: name, description, country, region, woreda, city, completed, startedDate, terminatedDate, location (id)
   update: async (id: number, property: string, newValue: string): Promise<Project> => {
     const response = await apiClient<null, Project>(
       {

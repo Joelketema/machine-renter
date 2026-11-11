@@ -8,6 +8,8 @@ import { fieldClass } from "@/components/register/RequestItemFields";
 import { ETHIOPIAN_REGIONS } from "@/utils/regions";
 import { accountIdFromToken, todayISO } from "@/utils/requestItems";
 import { extractErrorMessage } from "@/utils/errors";
+import { LocationPicker } from "@/components/common/LocationPicker";
+import { GeoLocation } from "@/types/location";
 
 interface CreateProjectModalProps {
   isOpen: boolean;
@@ -30,6 +32,7 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({ isOpen, 
   const mutation = useCreateProject();
   const [form, setForm] = useState(emptyForm);
   const [nameError, setNameError] = useState(false);
+  const [location, setLocation] = useState<GeoLocation | null>(null);
 
   if (!isOpen) return null;
 
@@ -39,6 +42,7 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({ isOpen, 
   const close = () => {
     setForm(emptyForm());
     setNameError(false);
+    setLocation(null);
     onClose();
   };
 
@@ -59,6 +63,7 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({ isOpen, 
         startedDate: form.startedDate || undefined,
         // The API marks renterId required; renter logins don't return it, so it's read from the token when present.
         renterId: accountIdFromToken(token),
+        ...(location ? { locationId: location.id } : {}),
       });
       toast.success(p.createdToast);
       close();
@@ -125,6 +130,11 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({ isOpen, 
           <div className="space-y-1">
             <label className="text-xs font-medium text-foreground">{p.startedDateLabel}</label>
             <input type="date" value={form.startedDate} onChange={set("startedDate")} className={fieldClass} />
+          </div>
+          <div className="space-y-1 sm:col-span-2">
+            <label className="text-xs font-medium text-foreground">{t.locationPicker.label}</label>
+            <p className="text-[11px] text-muted-foreground">{t.locationPicker.hint}</p>
+            <LocationPicker value={location} onChange={setLocation} />
           </div>
           <div className="space-y-1 sm:col-span-2">
             <label className="text-xs font-medium text-foreground">{p.descriptionLabel}</label>

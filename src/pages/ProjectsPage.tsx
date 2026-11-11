@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { asLocation, locationLabel } from "@/utils/location";
 import { Link } from "react-router-dom";
 import { FolderKanban, Plus, Search, MapPin, CalendarDays, ClipboardList, AlertCircle, Pencil } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -85,7 +86,9 @@ export const ProjectsPage: React.FC = () => {
               return (
                 <div key={pr.id} className="rounded-xl border border-border bg-card p-4 flex flex-col gap-3">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-bold text-foreground line-clamp-2">{pr.name}</h3>
+                    <Link to={`/projects/${pr.id}`} className="text-sm font-bold text-foreground line-clamp-2 hover:text-primary">
+                      {pr.name}
+                    </Link>
                     <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       onClick={() => setEditing(pr)}
@@ -110,7 +113,7 @@ export const ProjectsPage: React.FC = () => {
                   <div className="space-y-1 text-xs text-muted-foreground">
                     <p className="flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5" />
-                      {[pr.city, regionLabel(pr.region)].filter(Boolean).join(", ") || "—"}
+                      {locationLabel(asLocation(pr.location), lang) || [pr.city, regionLabel(pr.region)].filter(Boolean).join(", ") || "—"}
                     </p>
                     {pr.startedDate && (
                       <p className="flex items-center gap-1.5">
@@ -126,6 +129,9 @@ export const ProjectsPage: React.FC = () => {
                     >
                       <ClipboardList className="w-3.5 h-3.5" />
                       {p.requestsCount.replace("{n}", String(count))}
+                    </Link>
+                    <Link to={`/projects/${pr.id}`} className="text-xs font-semibold text-primary hover:underline">
+                      {p.viewDetails}
                     </Link>
                     {!pr.completed && (
                       <Link

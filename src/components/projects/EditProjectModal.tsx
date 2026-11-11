@@ -7,6 +7,11 @@ import { useUpdateProject } from "@/services/api/queries/useRentRequestQueries";
 import { Project } from "@/types/rentRequest";
 import { ETHIOPIAN_REGIONS } from "@/utils/regions";
 import { extractErrorMessage } from "@/utils/errors";
+import { LocationPicker } from "@/components/common/LocationPicker";
+import { GeoLocation } from "@/types/location";
+import { asLocation } from "@/utils/location";
+
+const dateInput = (v?: string | null) => (v ? v.slice(0, 10) : "");
 
 interface EditProjectModalProps {
   project: Project;
@@ -28,10 +33,13 @@ export const EditProjectModal: React.FC<EditProjectModalProps> = ({ project, onC
     city: project.city || "",
     woreda: project.woreda || "",
     completed: Boolean(project.completed),
+    startedDate: dateInput(project.startedDate),
+    terminatedDate: dateInput(project.terminatedDate),
   });
+  const [location, setLocation] = useState<GeoLocation | null>(asLocation(project.location));
   const [nameError, setNameError] = useState(false);
 
-  const set = (key: "name" | "description" | "region" | "city" | "woreda") =>
+  const set = (key: "name" | "description" | "region" | "city" | "woreda" | "startedDate" | "terminatedDate") =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -51,6 +59,10 @@ export const EditProjectModal: React.FC<EditProjectModalProps> = ({ project, onC
     text("woreda");
     if (form.region !== regionValue(project.region)) changes.push(["region", form.region]);
     if (form.completed !== Boolean(project.completed)) changes.push(["completed", String(form.completed)]);
+    if (location && location.id !== asLocation(project.location)?.id) changes.push(["location", String(location.id)]);
+    if (form.startedDate && form.startedDate !== dateInput(project.startedDate)) changes.push(["startedDate", form.startedDate]);
+    if (form.terminatedDate && form.terminatedDate !== dateInput(project.terminatedDate))
+      changes.push(["terminatedDate", form.terminatedDate]);
     if (changes.length === 0) {
       toast(p.noChanges);
       onClose();
@@ -107,6 +119,18 @@ export const EditProjectModal: React.FC<EditProjectModalProps> = ({ project, onC
           <div className="space-y-1 sm:col-span-2">
             <label className="text-xs font-medium text-foreground">{p.woredaLabel}</label>
             <input value={form.woreda} onChange={set("woreda")} className={fieldClass} />
+          </div>
+          <div className="space-y-1 sm:col-span-2">
+            <label className="text-xs font-medium text-foreground">{t.locationPicker.label}</label>
+            <LocationPicker value={location} onChange={setLocation} />
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-foreground">{p.startedDateLabel}</label>
+            <input type="date" value={form.startedDate} onChange={set("startedDate")} className={fieldClass} />
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-foreground">{p.endDateLabel}</label>
+            <input type="date" value={form.terminatedDate} onChange={set("terminatedDate")} className={fieldClass} />
           </div>
           <div className="space-y-1 sm:col-span-2">
             <label className="text-xs font-medium text-foreground">{p.descriptionLabel}</label>

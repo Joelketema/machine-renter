@@ -1,3 +1,4 @@
+import { GeoLocation } from "./location";
 // Shapes from the API's RentalRequestCreateModel (POST rent/request/create, and
 // the optional `request` of POST public/accounts/renter/register).
 
@@ -112,6 +113,7 @@ export interface Project {
   completed?: boolean | null;
   startedDate?: string | null;
   terminatedDate?: string | null;
+  location?: GeoLocation | null;
 }
 
 // POST project/create (ProjectCreateModel)
@@ -124,6 +126,7 @@ export interface CreateProjectPayload {
   city?: string;
   renterId?: number;
   startedDate?: string;
+  locationId?: number;
 }
 
 export interface RentRequestItem {

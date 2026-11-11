@@ -14,6 +14,7 @@ import { HandoffPage } from "@/pages/auth/HandoffPage";
 // Renter pages
 import { DashboardPage } from "@/pages/DashboardPage";
 import { ProjectsPage } from "@/pages/ProjectsPage";
+import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
 import { RequestsPage } from "@/pages/RequestsPage";
 import { CreateRequestPage } from "@/pages/requests/CreateRequestPage";
 import { RequestDetailPage } from "@/pages/requests/RequestDetailPage";
@@ -46,6 +47,7 @@ export const App: React.FC = () => {
           <Route element={<AdminLayout />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:id" element={<ProjectDetailPage />} />
             <Route path="/requests" element={<RequestsPage />} />
             <Route path="/requests/new" element={<CreateRequestPage />} />
             <Route path="/requests/:id" element={<RequestDetailPage />} />

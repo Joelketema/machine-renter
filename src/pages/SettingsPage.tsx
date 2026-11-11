@@ -130,7 +130,9 @@ export const SettingsPage: React.FC = () => {
 
   const isVerified =
     account?.registrationStatus === "APPROVED" ||
-    (account as any)?.registrationStatus === "VERIFIED";
+    (account as any)?.registrationStatus === "VERIFIED" ||
+    // account/myAccount/detail (AccountDetailResponse) returns `status`, not registrationStatus
+    ["APPROVED", "VERIFIED", "ACTIVE"].includes(String((account as any)?.status || "").toUpperCase());
 
   return (
     <div className="space-y-6 max-w-4xl">

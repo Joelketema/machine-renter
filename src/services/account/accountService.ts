@@ -416,7 +416,7 @@ export const accountService = {
     try {
       const response = await apiClient<any, any>(
         {
-          method: "GET",
+          method: "POST",
           url: "account/health",
           data: payload || {
             loginDate: new Date().toISOString(),
