@@ -6,17 +6,21 @@ import {
   ClipboardList,
   FileText,
   BarChart3,
+  Boxes,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMT } from "@/materials/text";
 
 export const MobileNav: React.FC = () => {
   const { t } = useLanguage();
+  const mt = useMT();
 
   const navItems = [
     { label: t.nav.dashboardShort, path: "/", icon: LayoutDashboard },
     { label: t.nav.projects, path: "/projects", icon: FolderKanban },
     { label: t.nav.requests, path: "/requests", icon: ClipboardList },
     { label: t.nav.contracts, path: "/contracts", icon: FileText },
+    { label: mt.nav.short, path: "/material-requests", icon: Boxes },
     { label: t.nav.reports, path: "/reports", icon: BarChart3 },
   ];
 

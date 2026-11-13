@@ -14,7 +14,11 @@ import {
   FileText,
   BarChart3,
   LifeBuoy,
+  Boxes,
+  Inbox,
+  Tag,
 } from "lucide-react";
+import { useMT } from "@/materials/text";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGetMyAccountDetail } from "@/services/api/queries/useAccountQueries";
@@ -39,6 +43,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const { user, logout } = useAuth();
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const { t } = useLanguage();
+  const mt = useMT();
   const { data: account } = useGetMyAccountDetail();
   const navigate = useNavigate();
   const [isSupportOpen, setIsSupportOpen] = useState(false);
@@ -77,6 +82,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
       path: "/contracts",
       icon: FileText,
     },
+    { label: mt.nav.requests, path: "/material-requests", icon: Boxes },
+    { label: mt.nav.quoteRequests, path: "/quotation-requests", icon: Inbox },
+    { label: mt.nav.quotes, path: "/material-quotations", icon: Tag },
     {
       label: t.nav.reports,
       path: "/reports",
