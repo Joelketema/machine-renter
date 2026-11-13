@@ -206,6 +206,23 @@ export interface Quotation {
   selected?: boolean | null;
   locked?: boolean | null;
   requestItem?: RentRequestItem | null;
+  // The owner's machine offered in this quote.
+  machine?: QuotedMachine | null;
+}
+
+/** MachineDto as it comes on a quotation (only the fields shown to the renter). */
+export interface QuotedMachine {
+  id: number;
+  name?: string | null;
+  description?: string | null;
+  license?: string | null;
+  yearManufactured?: number | null;
+  modelNumber?: string | null;
+  currentStatus?: string | null;
+  location?: string | null;
+  activeLocation?: unknown;
+  attachments?: string[] | null;
+  machineModel?: import("./classification").MachineModel | null;
 }
 
 export interface AppliedPriceRule {

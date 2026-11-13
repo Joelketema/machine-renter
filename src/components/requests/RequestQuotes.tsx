@@ -4,7 +4,8 @@ import { toast } from "sonner";
 import { ConfirmationModal } from "@/components/common/ConfirmationModal";
 import { QuoteStatusBadge } from "@/components/requests/StatusBadge";
 import { useLanguage } from "@/context/LanguageContext";
-import { useRejectQuotation, useRequestQuotations, useSelectQuotation } from "@/services/api/queries/useRentRequestQueries";
+import { useRejectQuotation, useRequestItemQuotations, useSelectQuotation } from "@/services/api/queries/useRentRequestQueries";
+import { QuoteMachine } from "@/components/requests/QuoteMachine";
 import { Quotation, RentRequest } from "@/types/rentRequest";
 import { canDecideQuotes, formatMoney, itemLabel } from "@/utils/requestItems";
 import { extractErrorMessage } from "@/utils/errors";
@@ -21,24 +22,23 @@ export const RequestQuotes: React.FC<RequestQuotesProps> = ({ request, hasContra
   const { t } = useLanguage();
   const d = t.requests.detail;
   const r = t.auth.register;
-  const { data: quotes = [], isLoading } = useRequestQuotations(request.id);
   const selectMutation = useSelectQuotation();
   const rejectMutation = useRejectQuotation();
   const [pending, setPending] = useState<Pending | null>(null);
 
   const items = request.items || [];
-  // Only quotes for this request's own machines (the API has returned others' quotes before).
-  const byItem = useMemo(() => {
-    const ids = new Set(items.map((i) => i.id));
-    const map = new Map<number, Quotation[]>();
-    quotes.forEach((q) => {
-      const itemId = q.requestItem?.id;
-      if (!itemId || !ids.has(itemId)) return;
-      map.set(itemId, [...(map.get(itemId) || []), q]);
-    });
-    map.forEach((list) => list.sort((a, b) => Number(a.totalQuotationPrice ?? a.quotationPrice ?? 0) - Number(b.totalQuotationPrice ?? b.quotationPrice ?? 0)));
-    return map;
-  }, [quotes, items]);
+  // Quotes are made per machine line, so each line's quotes are requested by its id.
+  const itemIds = useMemo(() => items.map((i) => i.id).filter((id): id is number => id != null), [items]);
+  const { byItem: fetched, isLoading, isError, refetch } = useRequestItemQuotations(request.id, itemIds);
+  // Cheapest first (a few quotes per line, so this is fine to redo each render).
+  const byItem = new Map<number, Quotation[]>();
+  fetched.forEach((list, itemId) => {
+    if (list.length === 0) return;
+    byItem.set(
+      itemId,
+      [...list].sort((a, b) => Number(a.totalQuotationPrice ?? a.quotationPrice ?? 0) - Number(b.totalQuotationPrice ?? b.quotationPrice ?? 0))
+    );
+  });
 
   const total = [...byItem.values()].reduce((n, list) => n + list.length, 0);
   const decidable = canDecideQuotes(request.lastStatus) && !hasContract;
@@ -77,6 +77,13 @@ export const RequestQuotes: React.FC<RequestQuotesProps> = ({ request, hasContra
         <p className="p-4 sm:px-5 text-xs text-muted-foreground flex items-center gap-2">
           <Loader2 className="w-3.5 h-3.5 animate-spin" /> {r.loading}
         </p>
+      ) : isError && total === 0 ? (
+        <div className="p-4 sm:px-5 text-xs">
+          <p className="text-muted-foreground">{d.quotesLoadError}</p>
+          <button onClick={() => refetch()} className="mt-1 font-bold text-primary hover:underline">
+            {d.retry}
+          </button>
+        </div>
       ) : total === 0 ? (
         <p className="p-4 sm:px-5 text-xs text-muted-foreground">{d.noQuotes}</p>
       ) : (
@@ -94,10 +101,11 @@ export const RequestQuotes: React.FC<RequestQuotesProps> = ({ request, hasContra
                     {(byItem.get(item.id) || []).map((q) => (
                       <li
                         key={q.id}
-                        className={`rounded-lg border p-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ${
+                        className={`rounded-lg border p-3 ${
                           q.status === "SELECTED" || q.status === "CONTRACTED" ? "border-emerald-500/40 bg-emerald-500/5" : "border-border"
                         }`}
                       >
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
                         <div className="flex-1 min-w-0 space-y-0.5">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="text-sm font-bold text-foreground">{price(q)}</span>
@@ -126,6 +134,8 @@ export const RequestQuotes: React.FC<RequestQuotesProps> = ({ request, hasContra
                             </button>
                           </div>
                         )}
+                        </div>
+                        <QuoteMachine quote={q} />
                       </li>
                     ))}
                   </ul>

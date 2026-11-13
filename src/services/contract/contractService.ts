@@ -17,13 +17,19 @@ const asArray = <T>(data: any): T[] => {
 };
 
 export const quotationService = {
-  // POST rent/request/quotation/list/by/request/{requestId} -> QuotationDto[] (empty body when none)
-  getByRequest: async (requestId: number | string): Promise<Quotation[]> => {
-    const response = await apiClient<typeof pageRequest, any>(
-      { method: "POST", url: `rent/request/quotation/list/by/request/${requestId}`, data: pageRequest },
+  // GET rent/request/quotation/list/by/request/item/{requestItemId} -> the quotes for one machine line
+  getByRequestItem: async (requestItemId: number | string): Promise<Quotation[]> => {
+    const response = await apiClient<null, any>(
+      { method: "GET", url: `rent/request/quotation/list/by/request/item/${requestItemId}` },
       true
     );
     return asArray<Quotation>(response.data);
+  },
+
+  // POST rent/request/quotation/detail/{id} -> one quote with its machine
+  getDetail: async (id: number | string): Promise<Quotation | null> => {
+    const response = await apiClient<null, Quotation>({ method: "POST", url: `rent/request/quotation/detail/${id}` }, true);
+    return response.data && typeof response.data === "object" ? response.data : null;
   },
 
   // POST rent/request/quotation/select/{id}

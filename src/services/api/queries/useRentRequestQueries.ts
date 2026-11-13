@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { projectService } from "@/services/project/projectService";
 import { rentRequestService } from "@/services/rentRequest/rentRequestService";
 import { contractService, quotationService } from "@/services/contract/contractService";
@@ -19,6 +19,10 @@ export const RENTER_KEYS = {
   requests: ["rentRequests"] as const,
   request: (id: number | string) => ["rentRequests", "detail", String(id)] as const,
   quotations: (requestId: number | string) => ["quotations", String(requestId)] as const,
+  // Under the request's key, so accepting/declining a quote refreshes these too.
+  itemQuotations: (requestId: number | string, itemId: number | string) =>
+    ["quotations", String(requestId), "item", String(itemId)] as const,
+  quotation: (id: number | string) => ["quotations", "detail", String(id)] as const,
   contracts: ["contracts"] as const,
   contract: (id: number | string) => ["contracts", "detail", String(id)] as const,
   contractByRequest: (requestId: number | string) => ["contracts", "byRequest", String(requestId)] as const,
@@ -39,11 +43,32 @@ export const useRentRequestDetail = (id?: string) =>
     enabled: Boolean(id),
   });
 
-export const useRequestQuotations = (requestId?: number | string) =>
-  useQuery<Quotation[]>({
-    queryKey: RENTER_KEYS.quotations(requestId || ""),
-    queryFn: () => quotationService.getByRequest(requestId as string),
-    enabled: Boolean(requestId),
+/** Quotes for each machine line of a request (one call per line), keyed by line id. */
+export const useRequestItemQuotations = (requestId: number | string | undefined, itemIds: number[]) => {
+  const results = useQueries({
+    queries: itemIds.map((itemId) => ({
+      queryKey: RENTER_KEYS.itemQuotations(requestId || "", itemId),
+      queryFn: () => quotationService.getByRequestItem(itemId),
+      enabled: Boolean(requestId),
+    })),
+  });
+  const byItem = new Map<number, Quotation[]>();
+  itemIds.forEach((id, i) => byItem.set(id, (results[i]?.data || []) as Quotation[]));
+  return {
+    byItem,
+    isLoading: results.some((r) => r.isLoading),
+    isError: results.some((r) => r.isError),
+    refetch: () => Promise.all(results.map((r) => r.refetch())),
+  };
+};
+
+/** One quote with its machine; loads only when `enabled` (e.g. the machine details are opened). */
+export const useQuotationDetail = (id: number, enabled: boolean) =>
+  useQuery<Quotation | null>({
+    queryKey: RENTER_KEYS.quotation(id),
+    queryFn: () => quotationService.getDetail(id),
+    enabled,
+    staleTime: 60_000,
   });
 
 export const useMyContracts = () =>
