@@ -134,6 +134,15 @@ export const RequestQuotes: React.FC<RequestQuotesProps> = ({ request, hasContra
                             </button>
                           </div>
                         )}
+                        {decidable && q.status === "SELECTED" && (
+                          <button
+                            onClick={() => setPending({ quote: q, action: "decline", machine: type })}
+                            disabled={busy}
+                            className="self-start sm:self-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-rose-500/40 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 disabled:opacity-50"
+                          >
+                            <X className="w-3.5 h-3.5" /> {d.rejectSelected}
+                          </button>
+                        )}
                         </div>
                         <QuoteMachine quote={q} />
                       </li>
@@ -150,10 +159,14 @@ export const RequestQuotes: React.FC<RequestQuotesProps> = ({ request, hasContra
         onClose={() => setPending(null)}
         onConfirm={confirm}
         title={pending?.action === "accept" ? d.acceptTitle : d.declineTitle}
-        description={(pending?.action === "accept" ? d.acceptDesc : d.declineDesc)
+        description={(pending?.action === "accept"
+          ? d.acceptDesc
+          : pending?.quote.status === "SELECTED"
+          ? d.rejectSelectedDesc
+          : d.declineDesc)
           .replace("{price}", pending ? price(pending.quote) : "")
           .replace("{machine}", pending?.machine || "")}
-        confirmText={pending?.action === "accept" ? d.accept : d.decline}
+        confirmText={pending?.action === "accept" ? d.accept : pending?.quote.status === "SELECTED" ? d.rejectSelected : d.decline}
         cancelText={t.projects.cancel}
         variant={pending?.action === "accept" ? "success" : "danger"}
         isLoading={busy}
