@@ -151,6 +151,9 @@ export const materialApi = {
   quotesForRequest: async (requestId: number) => listOf<MQuote>(await get(`material/request/quotation/get/by/request/${requestId}`)),
   selectQuote: (id: number) => get<MQuote>(`material/request/quotation/select/${id}`),
 
+  // Material contracts of this account that are still running. Not in Swagger yet: assumed to answer a number.
+  activeContracts: async () => Number(await get<number>("material/contract/count/active")) || 0,
+
   // Quotation requests sent to this account
   pendingQuoteRequests: async () => Number(await get<number>("material/request/quotation/request/pending")) || 0,
   quoteRequests: (p: number, size: number) => page<MQuoteRequest>("material/request/quotation/request/list", p, size),
@@ -194,6 +197,8 @@ export const useQuotesForRequest = (requestId: number | null) =>
     enabled: Boolean(requestId),
   });
 
+export const useActiveMaterialContracts = () =>
+  useQuery({ queryKey: [...K, "contracts", "active-count"], queryFn: materialApi.activeContracts, staleTime: 1000 * 60, retry: false });
 export const usePendingQuoteRequests = () =>
   useQuery({ queryKey: [...K, "quote-requests", "pending"], queryFn: materialApi.pendingQuoteRequests, staleTime: 1000 * 60, retry: false });
 export const useQuoteRequests = (p: number, size: number) =>

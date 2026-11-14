@@ -1,10 +1,10 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import { Loader2 } from "lucide-react";
+import { FileSignature, Loader2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { formatTypeName } from "@/utils/formatters";
 import { getRegionLabel } from "@/utils/regions";
-import { MLocation, MRequest, usePendingQuoteRequests } from "./api";
+import { MLocation, MRequest, useActiveMaterialContracts, usePendingQuoteRequests } from "./api";
 import { MATERIAL_PORTAL } from "./config";
 import { fill, useMT } from "./text";
 
@@ -180,6 +180,40 @@ export const Modal: React.FC<{ title: string; onClose: () => void; children: Rea
   </div>
 );
 
+/** Count badge for a nav item. "alert" pulses so a waiting item stands out. */
+export const CountBadge: React.FC<{ n?: number; tone?: "alert" | "good"; dot?: boolean }> = ({ n = 0, tone = "alert", dot }) => {
+  if (!n || n <= 0) return null;
+  const color = tone === "alert" ? "bg-rose-600" : "bg-emerald-600";
+  if (dot)
+    return (
+      <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+        {tone === "alert" && <span className={`absolute inline-flex h-full w-full rounded-full ${color} opacity-75 animate-ping`} />}
+        <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${color} ring-2 ring-card`} />
+      </span>
+    );
+  return (
+    <span className="relative ml-auto inline-flex">
+      {tone === "alert" && <span className={`absolute inset-0 rounded-full ${color} opacity-60 animate-ping`} />}
+      <span className={`relative min-w-[1.25rem] h-5 px-1.5 rounded-full ${color} text-white text-[10px] font-extrabold inline-flex items-center justify-center`}>
+        {n > 99 ? "99+" : n}
+      </span>
+    </span>
+  );
+};
+
+/** "N active contracts" chip from GET material/contract/count/active. */
+export const ActiveContractsChip: React.FC = () => {
+  const m = useMT();
+  const { data: active = 0 } = useActiveMaterialContracts();
+  if (active <= 0) return null;
+  return (
+    <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+      <FileSignature className="w-3.5 h-3.5" />
+      {active === 1 ? m.alerts.activeChipOne : fill(m.alerts.activeChip, { n: active })}
+    </span>
+  );
+};
+
 /** Tabs between the three material lists; the quotation-request tab shows how many wait for a quote. */
 export const MaterialTabs: React.FC = () => {
   const m = useMT();
@@ -190,7 +224,7 @@ export const MaterialTabs: React.FC = () => {
     { to: MATERIAL_PORTAL.paths.quotes, label: m.nav.quotes, badge: 0 },
   ];
   return (
-    <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
       {tabs.map((tab) => (
         <NavLink
           key={tab.to}
@@ -202,9 +236,11 @@ export const MaterialTabs: React.FC = () => {
           }
         >
           {tab.label}
-          {tab.badge > 0 && <span className="px-1.5 rounded-full bg-amber-500 text-white text-[10px] font-bold">{tab.badge}</span>}
+          <CountBadge n={tab.badge} />
         </NavLink>
       ))}
+      <span className="flex-1" />
+      <ActiveContractsChip />
     </div>
   );
 };

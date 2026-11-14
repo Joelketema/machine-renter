@@ -19,6 +19,8 @@ import {
   Tag,
 } from "lucide-react";
 import { useMT } from "@/materials/text";
+import { useActiveMaterialContracts, usePendingQuoteRequests } from "@/materials/api";
+import { CountBadge } from "@/materials/ui";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGetMyAccountDetail } from "@/services/api/queries/useAccountQueries";
@@ -34,6 +36,8 @@ interface MenuItem {
   path: string;
   icon: React.ComponentType<{ className?: string }>;
   exact?: boolean;
+  badge?: number;
+  badgeTone?: "alert" | "good";
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -44,6 +48,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const { t } = useLanguage();
   const mt = useMT();
+  const { data: pendingQuotes = 0 } = usePendingQuoteRequests();
+  const { data: activeContracts = 0 } = useActiveMaterialContracts();
   const { data: account } = useGetMyAccountDetail();
   const navigate = useNavigate();
   const [isSupportOpen, setIsSupportOpen] = useState(false);
@@ -83,8 +89,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: FileText,
     },
     { label: mt.nav.requests, path: "/material-requests", icon: Boxes },
-    { label: mt.nav.quoteRequests, path: "/quotation-requests", icon: Inbox },
-    { label: mt.nav.quotes, path: "/material-quotations", icon: Tag },
+    { label: mt.nav.quoteRequests, path: "/quotation-requests", icon: Inbox, badge: pendingQuotes },
+    { label: mt.nav.quotes, path: "/material-quotations", icon: Tag, badge: activeContracts, badgeTone: "good" },
     {
       label: t.nav.reports,
       path: "/reports",
@@ -162,8 +168,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }
                 title={isCollapsed ? item.label : undefined}
               >
-                <Icon className="w-4 h-4 flex-shrink-0" />
+                <span className="relative flex-shrink-0">
+                  <Icon className="w-4 h-4" />
+                  {isCollapsed && <CountBadge n={item.badge} tone={item.badgeTone} dot />}
+                </span>
                 {!isCollapsed && <span>{item.label}</span>}
+                {!isCollapsed && <CountBadge n={item.badge} tone={item.badgeTone} />}
               </NavLink>
             );
           })}
