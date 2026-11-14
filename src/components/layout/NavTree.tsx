@@ -32,7 +32,8 @@ const onPath = (pathname: string, path: string) => pathname === path || pathname
 /** Sidebar menu with collapsible groups and count badges. Labels with a count turn bold. */
 export const NavTree: React.FC<{ entries: NavEntry[]; isCollapsed: boolean }> = ({ entries, isCollapsed }) => {
   const { pathname } = useLocation();
-  const [closed, setClosed] = useState<Record<string, boolean>>({});
+  // Groups start closed and open only when their heading is clicked.
+  const [opened, setOpened] = useState<Record<string, boolean>>({});
 
   const item = (it: NavItem) => {
     const Icon = it.icon;
@@ -72,17 +73,21 @@ export const NavTree: React.FC<{ entries: NavEntry[]; isCollapsed: boolean }> = 
             </div>
           );
         const GroupIcon = e.icon;
-        const open = !closed[e.label];
+        const open = Boolean(opened[e.label]);
         const active = e.children.some((c) => onPath(pathname, c.path));
         const hot = (e.badge ?? 0) > 0;
         return (
           <div key={e.label}>
             <button
               type="button"
-              onClick={() => setClosed((s) => ({ ...s, [e.label]: open }))}
+              onClick={() => setOpened((s) => ({ ...s, [e.label]: !open }))}
               aria-expanded={open}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all hover:bg-muted/80 ${
-                active || hot ? "text-foreground font-bold" : "text-muted-foreground font-semibold hover:text-foreground"
+                active && !open
+                  ? "bg-primary/10 text-primary font-bold"
+                  : active || hot
+                    ? "text-foreground font-bold"
+                    : "text-muted-foreground font-semibold hover:text-foreground"
               }`}
             >
               <GroupIcon className="w-4 h-4 flex-shrink-0" />
