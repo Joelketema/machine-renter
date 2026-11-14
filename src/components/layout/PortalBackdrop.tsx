@@ -1,5 +1,26 @@
 import React from "react";
 
+/* Slow, decorative motion. Turned off for people who ask for reduced motion. */
+const MOTION_CSS = `
+.pb-float{animation:pb-float 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pb-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+.pb-bob{animation:pb-bob 6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes pb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.pb-drift{animation:pb-drift 26s ease-in-out infinite}
+.pb-drift-rev{animation:pb-drift 32s ease-in-out infinite reverse}
+@keyframes pb-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(48px,-36px) scale(1.1)}}
+.pb-spin{animation:pb-spin 70s linear infinite;transform-box:fill-box;transform-origin:center}
+.pb-spin-rev{animation:pb-spin 50s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes pb-spin{to{transform:rotate(360deg)}}
+.pb-dash{animation:pb-dash 60s linear infinite}
+@keyframes pb-dash{to{stroke-dashoffset:-2040}}
+.pb-twinkle{animation:pb-twinkle 7s ease-in-out infinite}
+@keyframes pb-twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+.pb-sway{animation:pb-sway 7s ease-in-out infinite;transform-box:view-box}
+@keyframes pb-sway{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
+@media (prefers-reduced-motion: reduce){.pb-root *{animation:none!important}}
+`;
+
 /**
  * Renter backdrop: a translucent city of skyscrapers, a suspension bridge and roads,
  * layered over a sky gradient. Purely decorative; sits behind everything and ignores the pointer.
@@ -23,7 +44,7 @@ const Tower: React.FC<{ x: number; w: number; h: number; kind: string }> = ({ x,
       {kind === "spire" && <path d={`M${x + w / 2} ${top - 70} L${x + w / 2 + 6} ${top} L${x + w / 2 - 6} ${top} Z`} fill="url(#rn-glass)" />}
       {kind === "stepped" && <rect x={x + w * 0.2} y={top - 50} width={w * 0.6} height={50} fill="url(#rn-glass)" />}
       <rect x={x} y={top} width={w} height={h} fill="url(#rn-glass)" stroke="currentColor" strokeOpacity="0.35" />
-      <rect x={x} y={top} width={w} height={h} fill="url(#rn-windows)" />
+      <rect className="pb-twinkle" style={{ animationDelay: `${-(x % 7)}s` }} x={x} y={top} width={w} height={h} fill="url(#rn-windows)" />
       <path d={`M${x} ${top} L${x + w * 0.45} ${top} L${x} ${top + h * 0.6} Z`} fill="#ffffff" opacity="0.28" />
     </g>
   );
@@ -47,10 +68,11 @@ const hangers = Array.from({ length: 41 }).map((_, i) => {
 });
 
 export const PortalBackdrop: React.FC = () => (
-  <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-to-b from-sky-100 via-background to-indigo-100 dark:from-sky-950/50 dark:via-background dark:to-indigo-950/50" />
-    <div className="absolute top-10 right-1/4 w-[28rem] h-[28rem] rounded-full bg-amber-200/40 dark:bg-amber-400/10 blur-3xl" />
-    <svg className="absolute inset-0 w-full h-full text-primary opacity-60 dark:opacity-35" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+  <div aria-hidden className="pb-root pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <style>{MOTION_CSS}</style>
+    <div className="absolute inset-0 bg-gradient-to-b from-sky-50 via-background to-indigo-50 dark:from-sky-950/30 dark:via-background dark:to-indigo-950/30" />
+    <div className="pb-drift absolute top-10 right-1/4 w-[28rem] h-[28rem] rounded-full bg-amber-200/25 dark:bg-amber-400/5 blur-3xl" />
+    <svg className="absolute inset-0 w-full h-full text-primary opacity-[0.32] dark:opacity-[0.18]" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
       <defs>
         <linearGradient id="rn-glass" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#60a5fa" stopOpacity="0.45" />
@@ -75,7 +97,7 @@ export const PortalBackdrop: React.FC = () => (
 
       {/* Translucent rings for a creative, airy layer */}
       {[[260, 180, 140], [1180, 150, 180], [720, 120, 90]].map(([cx, cy, r], i) => (
-        <circle key={i} cx={cx} cy={cy} r={r} fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1.5" strokeDasharray="2 6" />
+        <circle key={i} className={i % 2 ? "pb-spin-rev" : "pb-spin"} cx={cx} cy={cy} r={r} fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1.5" strokeDasharray="2 6" />
       ))}
 
       {/* Far skyline */}
@@ -94,7 +116,7 @@ export const PortalBackdrop: React.FC = () => (
       {/* Water under the bridge */}
       <rect x="330" y={BRIDGE_Y + 10} width="780" height="120" fill="url(#rn-water)" />
       {[0, 1, 2, 3].map((i) => (
-        <path key={i} d={`M${360 + i * 30} ${BRIDGE_Y + 40 + i * 22} q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0`} stroke="#ffffff" strokeOpacity="0.45" fill="none" />
+        <path key={i} d={`M${360 + i * 30} ${BRIDGE_Y + 40 + i * 22} q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0`} className="pb-sway" style={{ animationDelay: `${-i * 1.5}s` }} stroke="#ffffff" strokeOpacity="0.45" fill="none" />
       ))}
 
       {/* Suspension bridge */}
@@ -113,13 +135,13 @@ export const PortalBackdrop: React.FC = () => (
         </g>
       ))}
       <rect x="340" y={BRIDGE_Y} width="760" height="12" rx="2" fill="currentColor" fillOpacity="0.5" />
-      <path d={`M340 ${BRIDGE_Y + 6} H1100`} stroke="#ffffff" strokeOpacity="0.8" strokeWidth="1.5" strokeDasharray="14 10" />
+      <path className="pb-dash" d={`M340 ${BRIDGE_Y + 6} H1100`} stroke="#ffffff" strokeOpacity="0.8" strokeWidth="1.5" strokeDasharray="14 10" />
 
       {/* Roads: a perspective avenue and a curving overpass */}
       <path d="M560 900 L700 740 L740 740 L880 900 Z" fill="url(#rn-road)" />
-      <path d="M720 744 L720 900" stroke="#fde047" strokeOpacity="0.85" strokeWidth="3" strokeDasharray="18 16" />
+      <path className="pb-dash" d="M720 900 L720 744" stroke="#fde047" strokeOpacity="0.85" strokeWidth="3" strokeDasharray="18 16" />
       <path d="M0 800 C 300 720, 520 860, 760 790 S 1200 700, 1440 780" stroke="#334155" strokeOpacity="0.35" strokeWidth="34" fill="none" />
-      <path d="M0 800 C 300 720, 520 860, 760 790 S 1200 700, 1440 780" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="16 14" fill="none" />
+      <path d="M0 800 C 300 720, 520 860, 760 790 S 1200 700, 1440 780" className="pb-dash" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="16 14" fill="none" />
       {[120, 420, 1000, 1300].map((x) => (
         <rect key={x} x={x} y="790" width="10" height="110" fill="currentColor" fillOpacity="0.25" />
       ))}
