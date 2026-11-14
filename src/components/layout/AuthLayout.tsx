@@ -1,4 +1,5 @@
 import React from "react";
+import { PortalBackdrop } from "./PortalBackdrop";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useLanguage } from "@/context/LanguageContext";
 import { Shield, Globe, ArrowLeft } from "lucide-react";
@@ -25,7 +26,8 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
   const { lang, setLang, t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col justify-center items-center p-4 sm:p-6 font-sans relative">
+    <div className="min-h-screen relative isolate bg-background text-foreground flex flex-col justify-center items-center p-4 sm:p-6 font-sans">
+      <PortalBackdrop />
       {/* Back to the public site, top-left */}
       <a
         href={LANDING_URL}

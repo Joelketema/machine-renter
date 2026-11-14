@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { PortalBackdrop } from "./PortalBackdrop";
 import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
@@ -8,7 +9,8 @@ export const AdminLayout: React.FC = () => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className="min-h-screen relative isolate bg-background text-foreground flex flex-col">
+      <PortalBackdrop />
       {/* Desktop Sidebar */}
       <Sidebar
         isCollapsed={isSidebarCollapsed}
