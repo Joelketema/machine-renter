@@ -8,6 +8,7 @@ const en = {
     quoteRequests: "Quotation Requests",
     quotes: "Material Quotations",
     short: "Materials",
+    supplies: "Supplies",
   },
   alerts: {
     title: "Needs your attention",
@@ -194,6 +195,7 @@ const am: MaterialText = {
     quoteRequests: "የዋጋ ጥያቄዎች",
     quotes: "የቁሳቁስ ዋጋ ማቅረቢያዎች",
     short: "ቁሳቁሶች",
+    supplies: "አቅርቦቶች",
   },
   alerts: {
     title: "ትኩረትዎን የሚሹ",
