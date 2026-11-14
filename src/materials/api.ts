@@ -138,8 +138,8 @@ const page = async <T>(url: string, pageNo: number, pageSize: number): Promise<M
 export const materialApi = {
   // Catalog
   categories: async () => listOf<MCategory>(await get("material/category/list")),
-  subCategories: async (category: string) =>
-    listOf<MSubCategory>(await get(`material/sub-category/list/by-category/${encodeURIComponent(category)}`)),
+  searchSubCategories: async (key: string) =>
+    listOf<MSubCategory>(await get(`material/sub-category/search/${encodeURIComponent(key)}`)),
   brands: async () => listOf<MBrand>(await get("material/brand/list")),
 
   // My material requests: POST material/request/search answers with the signed-in account's own.
@@ -172,12 +172,13 @@ const K = ["mat"] as const;
 
 export const useMaterialCategories = (enabled = true) =>
   useQuery({ queryKey: [...K, "categories"], queryFn: materialApi.categories, staleTime: 1000 * 60 * 10, enabled });
-export const useMaterialSubCategories = (category: string) =>
+/** Runs only for a key the user submitted (Enter or the Search button). */
+export const useSubCategorySearch = (key: string) =>
   useQuery({
-    queryKey: [...K, "sub-categories", category],
-    queryFn: () => materialApi.subCategories(category),
-    enabled: Boolean(category),
-    staleTime: 1000 * 60 * 10,
+    queryKey: [...K, "sub-category-search", key],
+    queryFn: () => materialApi.searchSubCategories(key),
+    enabled: key.length > 0,
+    staleTime: 1000 * 60 * 5,
   });
 export const useMaterialBrands = (enabled = true) =>
   useQuery({ queryKey: [...K, "brands"], queryFn: materialApi.brands, staleTime: 1000 * 60 * 10, enabled });

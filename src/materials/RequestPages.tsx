@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Check, ClipboardList, Loader2, Lock, Plus, RefreshCw, Tag, Trash2, Truck } from "lucide-react";
+import { ArrowLeft, Check, ClipboardList, Loader2, Lock, Plus, RefreshCw, Search, Tag, Trash2, Truck, X } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ConfirmationModal } from "@/components/common/ConfirmationModal";
@@ -11,16 +11,16 @@ import {
   MLocation,
   MQuote,
   MRequest,
+  MSubCategory,
   latestStatus,
   useCreateMaterialRequest,
   useDeleteMaterialRequest,
   useMaterialBrands,
-  useMaterialCategories,
   useMaterialRequestDetail,
-  useMaterialSubCategories,
   useMyMaterialRequests,
   useQuotesForRequest,
   useSelectMaterialQuote,
+  useSubCategorySearch,
 } from "./api";
 import { MATERIAL_PORTAL } from "./config";
 import { fill, useMT } from "./text";
@@ -176,16 +176,82 @@ export const MaterialRequestsPage: React.FC = () => {
   );
 };
 
+/** Material (sub-category) search: GET material/sub-category/search/{key}, only on Enter or the Search button. */
+const SubCategoryPicker: React.FC<{ value: MSubCategory | null; onChange: (s: MSubCategory | null) => void }> = ({ value, onChange }) => {
+  const m = useMT();
+  const f = m.requests.form;
+  const [text, setText] = useState("");
+  const [key, setKey] = useState("");
+  const { data: results = [], isFetching, isError } = useSubCategorySearch(key);
+  const options = results.filter((s) => !s.disabled);
+
+  const run = () => {
+    const k = text.trim();
+    if (!k) return toast.error(f.typeToSearch);
+    setKey(k);
+  };
+
+  if (value)
+    return (
+      <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-primary/40 bg-primary/5 text-xs">
+        <span className="font-semibold text-foreground truncate">{value.name}</span>
+        <button type="button" onClick={() => onChange(null)} className="inline-flex items-center gap-1 font-bold text-primary hover:underline">
+          <X className="w-3.5 h-3.5" /> {f.change}
+        </button>
+      </div>
+    );
+
+  return (
+    <div className="space-y-2">
+      <div className="flex gap-2">
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              run();
+            }
+          }}
+          placeholder={f.searchMaterial}
+          className={fieldClass}
+        />
+        <button type="button" onClick={run} disabled={isFetching} className={btnSecondary}>
+          {isFetching ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />} {m.common.search}
+        </button>
+      </div>
+      {key && !isFetching && (
+        <div className="rounded-xl border border-border max-h-48 overflow-y-auto">
+          {isError ? (
+            <p className="px-3 py-2 text-rose-600 dark:text-rose-400">{m.common.loadError}</p>
+          ) : options.length === 0 ? (
+            <p className="px-3 py-2 text-muted-foreground">{f.noMaterials}</p>
+          ) : (
+            options.map((s) => (
+              <button
+                type="button"
+                key={s.id}
+                onClick={() => onChange(s)}
+                className="w-full text-left px-3 py-2 border-b border-border/60 last:border-0 hover:bg-muted/60 font-semibold text-foreground"
+              >
+                {s.name}
+              </button>
+            ))
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
 /** POST material/request/create. Lists load only while this is open. */
 const CreateMaterialRequestModal: React.FC<{ onClose: () => void; onCreated: (id?: number) => void }> = ({ onClose, onCreated }) => {
   const m = useMT();
   const f = m.requests.form;
   const create = useCreateMaterialRequest();
-  const { data: categories = [], isLoading: loadingCategories } = useMaterialCategories();
-  const [category, setCategory] = useState("");
-  const { data: subs = [], isLoading: loadingSubs } = useMaterialSubCategories(category);
-  const { data: brands = [] } = useMaterialBrands(Boolean(category));
-  const [subCategoryId, setSubCategoryId] = useState("");
+  const [material, setMaterial] = useState<MSubCategory | null>(null);
+  const subCategoryId = material ? String(material.id) : "";
+  const { data: brands = [] } = useMaterialBrands(Boolean(material));
   const [brandId, setBrandId] = useState("");
   const [quantity, setQuantity] = useState("");
   const [unit, setUnit] = useState("");
@@ -195,10 +261,6 @@ const CreateMaterialRequestModal: React.FC<{ onClose: () => void; onCreated: (id
   const [includeDelivery, setIncludeDelivery] = useState(true);
   const [description, setDescription] = useState("");
 
-  const sortedCategories = useMemo(
-    () => categories.filter((c) => !c.disabled).sort((a, b) => enumText(a.category).localeCompare(enumText(b.category))),
-    [categories]
-  );
   // Brands of the chosen material, plus brands not tied to one.
   const brandOptions = useMemo(
     () => brands.filter((b) => !b.disabled && (!b.subCategory || String(b.subCategory.id) === subCategoryId)),
@@ -247,49 +309,16 @@ const CreateMaterialRequestModal: React.FC<{ onClose: () => void; onCreated: (id
       }
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label className="space-y-1">
-          <span className="font-semibold text-foreground">{f.category}</span>
-          <select
-            value={category}
-            onChange={(e) => {
-              setCategory(e.target.value);
-              setSubCategoryId("");
-              setBrandId("");
-            }}
-            disabled={loadingCategories}
-            className={fieldClass}
-          >
-            <option value="">{loadingCategories ? m.common.loading : f.pickCategory}</option>
-            {sortedCategories.map((c) => (
-              <option key={c.id} value={c.category}>
-                {enumText(c.category)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="space-y-1">
+        <div className="space-y-1 sm:col-span-2">
           <span className="font-semibold text-foreground">{f.material}</span>
-          <select
-            value={subCategoryId}
-            onChange={(e) => {
-              setSubCategoryId(e.target.value);
+          <SubCategoryPicker
+            value={material}
+            onChange={(s) => {
+              setMaterial(s);
               setBrandId("");
             }}
-            disabled={!category || loadingSubs}
-            className={fieldClass}
-          >
-            <option value="">
-              {!category ? f.pickCategoryFirst : loadingSubs ? m.common.loading : subs.length ? f.pickMaterial : f.noMaterials}
-            </option>
-            {subs
-              .filter((s) => !s.disabled)
-              .map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-          </select>
-        </label>
+          />
+        </div>
         <label className="space-y-1">
           <span className="font-semibold text-foreground">{f.quantity}</span>
           <input value={quantity} onChange={(e) => setQuantity(e.target.value)} inputMode="decimal" className={fieldClass} />
