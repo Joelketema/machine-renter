@@ -27,6 +27,12 @@ export const rentRequestService = {
     return asArray<RentRequest>(response.data);
   },
 
+  // GET rent/request/count/active -> number of this account's rental requests still in progress
+  countActive: async (): Promise<number> => {
+    const response = await apiClient<null, number>({ method: "GET", url: "rent/request/count/active" }, true);
+    return Number(response.data) || 0;
+  },
+
   // GET rent/request/detail/{id}
   getDetail: async (id: number | string): Promise<RentRequest> => {
     const response = await apiClient<null, RentRequest>({ method: "GET", url: `rent/request/detail/${id}` }, true);

@@ -30,6 +30,7 @@ import {
   QuotationRequestDetailPage,
   QuotationRequestsPage,
 } from "@/materials/QuotePages";
+import { MaterialContractDetailPage, MaterialContractsPage } from "@/materials/ContractPages";
 
 export const App: React.FC = () => {
   return (
@@ -66,6 +67,8 @@ export const App: React.FC = () => {
             <Route path="/quotation-requests/:id" element={<QuotationRequestDetailPage />} />
             <Route path="/material-quotations" element={<MaterialQuotationsPage />} />
             <Route path="/material-quotations/:id" element={<MaterialQuotationDetailPage />} />
+            <Route path="/material-contracts" element={<MaterialContractsPage />} />
+            <Route path="/material-contracts/:id" element={<MaterialContractDetailPage />} />
             <Route path="/reports" element={<ReportsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/profile" element={<SettingsPage />} />

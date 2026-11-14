@@ -55,7 +55,10 @@ export interface MContract {
   supplierComment?: string | null;
   supplierApproved?: boolean | null;
   buyerApproved?: boolean | null;
+  buyerCommentedDate?: string | null;
+  supplierCommentedDate?: string | null;
   statuses?: MStatus[] | null;
+  quotation?: MQuote | null;
 }
 export interface MQuote {
   id: number;
@@ -151,7 +154,10 @@ export const materialApi = {
   quotesForRequest: async (requestId: number) => listOf<MQuote>(await get(`material/request/quotation/get/by/request/${requestId}`)),
   selectQuote: (id: number) => get<MQuote>(`material/request/quotation/select/${id}`),
 
-  // Material contracts of this account that are still running. Not in Swagger yet: assumed to answer a number.
+  // Material contracts of this account that are still running (a number).
+  contracts: (p: number, size: number) => page<MContract>("material/contract/list", p, size),
+  contract: (id: number) => get<MContract>(`material/contract/detail/${id}`),
+  approveContract: (id: number) => get<MContract>(`material/contract/approve/${id}`),
   activeContracts: async () => Number(await get<number>("material/contract/count/active")) || 0,
 
   // Quotation requests sent to this account
@@ -197,6 +203,10 @@ export const useQuotesForRequest = (requestId: number | null) =>
     enabled: Boolean(requestId),
   });
 
+export const useMaterialContracts = (p: number, size: number) =>
+  useQuery({ queryKey: [...K, "contracts", p, size], queryFn: () => materialApi.contracts(p, size), placeholderData: keepPreviousData });
+export const useMaterialContractDetail = (id: number | null) =>
+  useQuery({ queryKey: [...K, "contract", id || 0], queryFn: () => materialApi.contract(id as number), enabled: Boolean(id) });
 export const useActiveMaterialContracts = () =>
   useQuery({ queryKey: [...K, "contracts", "active-count"], queryFn: materialApi.activeContracts, staleTime: 1000 * 60, retry: false });
 export const usePendingQuoteRequests = () =>
@@ -222,3 +232,4 @@ export const useSelectMaterialQuote = () => useAction(materialApi.selectQuote);
 export const useCreateMaterialQuote = () => useAction(materialApi.createQuote);
 export const useUpdateMaterialQuotePrice = () => useAction(materialApi.updateQuotePrice);
 export const useDeleteMaterialQuote = () => useAction(materialApi.deleteQuote);
+export const useApproveMaterialContract = () => useAction(materialApi.approveContract);

@@ -222,6 +222,7 @@ export const MaterialTabs: React.FC = () => {
     { to: MATERIAL_PORTAL.paths.requests, label: m.nav.requests, badge: 0 },
     { to: MATERIAL_PORTAL.paths.quoteRequests, label: m.nav.quoteRequests, badge: pending },
     { to: MATERIAL_PORTAL.paths.quotes, label: m.nav.quotes, badge: 0 },
+    { to: MATERIAL_PORTAL.paths.contracts, label: m.nav.contracts, badge: 0 },
   ];
   return (
     <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">

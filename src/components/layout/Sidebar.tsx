@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import { ConfirmationModal } from "@/components/common/ConfirmationModal";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Settings,
@@ -17,13 +17,17 @@ import {
   Boxes,
   Inbox,
   Tag,
+  Truck,
+  Package,
+  FileSignature,
 } from "lucide-react";
 import { useMT } from "@/materials/text";
 import { useActiveMaterialContracts, usePendingQuoteRequests } from "@/materials/api";
-import { CountBadge } from "@/materials/ui";
+import { NavEntry, NavTree } from "@/components/layout/NavTree";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGetMyAccountDetail } from "@/services/api/queries/useAccountQueries";
+import { useActiveRentRequestCount } from "@/services/api/queries/useRentRequestQueries";
 import { SupportModal } from "@/components/support/SupportModal";
 
 interface SidebarProps {
@@ -31,14 +35,6 @@ interface SidebarProps {
   setIsCollapsed: (v: boolean | ((prev: boolean) => boolean)) => void;
 }
 
-interface MenuItem {
-  label: string;
-  path: string;
-  icon: React.ComponentType<{ className?: string }>;
-  exact?: boolean;
-  badge?: number;
-  badgeTone?: "alert" | "good";
-}
 
 export const Sidebar: React.FC<SidebarProps> = ({
   isCollapsed,
@@ -50,6 +46,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const mt = useMT();
   const { data: pendingQuotes = 0 } = usePendingQuoteRequests();
   const { data: activeContracts = 0 } = useActiveMaterialContracts();
+  const { data: activeRentals = 0 } = useActiveRentRequestCount();
   const { data: account } = useGetMyAccountDetail();
   const navigate = useNavigate();
   const [isSupportOpen, setIsSupportOpen] = useState(false);
@@ -66,41 +63,33 @@ export const Sidebar: React.FC<SidebarProps> = ({
     user?.email ||
     "";
 
-  const menuItems: MenuItem[] = [
+  const menuItems: NavEntry[] = [
+    { label: t.nav.dashboard, path: "/", icon: LayoutDashboard, exact: true },
     {
-      label: t.nav.dashboard,
-      path: "/",
-      icon: LayoutDashboard,
-      exact: true,
+      label: mt.nav.machineRentals,
+      icon: Truck,
+      badge: activeRentals,
+      badgeTone: "good",
+      children: [
+        { label: t.nav.projects, path: "/projects", icon: FolderKanban },
+        { label: t.nav.requests, path: "/requests", icon: ClipboardList, badge: activeRentals, badgeTone: "good" },
+        { label: t.nav.contracts, path: "/contracts", icon: FileText },
+      ],
     },
     {
-      label: t.nav.projects,
-      path: "/projects",
-      icon: FolderKanban,
+      label: mt.nav.group,
+      icon: Boxes,
+      badge: activeContracts,
+      badgeTone: "good",
+      children: [
+        { label: mt.nav.requests, path: "/material-requests", icon: Package },
+        { label: mt.nav.quotes, path: "/material-quotations", icon: Tag },
+        { label: mt.nav.quoteRequests, path: "/quotation-requests", icon: Inbox, badge: pendingQuotes },
+        { label: mt.nav.contracts, path: "/material-contracts", icon: FileSignature, badge: activeContracts, badgeTone: "good" },
+      ],
     },
-    {
-      label: t.nav.requests,
-      path: "/requests",
-      icon: ClipboardList,
-    },
-    {
-      label: t.nav.contracts,
-      path: "/contracts",
-      icon: FileText,
-    },
-    { label: mt.nav.requests, path: "/material-requests", icon: Boxes },
-    { label: mt.nav.quoteRequests, path: "/quotation-requests", icon: Inbox, badge: pendingQuotes },
-    { label: mt.nav.quotes, path: "/material-quotations", icon: Tag, badge: activeContracts, badgeTone: "good" },
-    {
-      label: t.nav.reports,
-      path: "/reports",
-      icon: BarChart3,
-    },
-    {
-      label: t.nav.settings,
-      path: "/settings",
-      icon: Settings,
-    },
+    { label: t.nav.reports, path: "/reports", icon: BarChart3 },
+    { label: t.nav.settings, path: "/settings", icon: Settings },
   ];
 
   const handleLogout = () => {
@@ -152,31 +141,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Menu Navigation */}
         <nav className="p-3 space-y-1">
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.exact}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                    isActive
-                      ? "bg-primary text-white font-bold"
-                      : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-                  } ${isCollapsed ? "justify-center px-2" : ""}`
-                }
-                title={isCollapsed ? item.label : undefined}
-              >
-                <span className="relative flex-shrink-0">
-                  <Icon className="w-4 h-4" />
-                  {isCollapsed && <CountBadge n={item.badge} tone={item.badgeTone} dot />}
-                </span>
-                {!isCollapsed && <span>{item.label}</span>}
-                {!isCollapsed && <CountBadge n={item.badge} tone={item.badgeTone} />}
-              </NavLink>
-            );
-          })}
+          <NavTree entries={menuItems} isCollapsed={isCollapsed} />
         </nav>
       </div>
 

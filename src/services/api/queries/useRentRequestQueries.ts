@@ -36,6 +36,15 @@ export const useMyProjects = () =>
 export const useMyRentRequests = () =>
   useQuery<RentRequest[]>({ queryKey: RENTER_KEYS.requests, queryFn: rentRequestService.getList, staleTime: 30_000 });
 
+// Under the requests key, so anything that refreshes requests refreshes this count too.
+export const useActiveRentRequestCount = () =>
+  useQuery<number>({
+    queryKey: [...RENTER_KEYS.requests, "active-count"],
+    queryFn: rentRequestService.countActive,
+    staleTime: 60_000,
+    retry: false,
+  });
+
 export const useRentRequestDetail = (id?: string) =>
   useQuery<RentRequest>({
     queryKey: RENTER_KEYS.request(id || ""),

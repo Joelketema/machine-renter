@@ -18,6 +18,9 @@ import {
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { SupportBubble } from "@/components/support/SupportBubble";
 import { BenefitsModal } from "@/components/dashboard/BenefitsModal";
+import { RenterAlerts } from "@/components/dashboard/RenterAlerts";
+import { useQueryClient } from "@tanstack/react-query";
+import { RENTER_KEYS } from "@/services/api/queries/useRentRequestQueries";
 import { useMyRentRequests } from "@/services/api/queries/useRentRequestQueries";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -42,6 +45,7 @@ export const DashboardPage: React.FC = () => {
     isRefetching,
   } = useGetMyAccountDetail();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { data: requests = [], isLoading: isLoadingRequests } = useMyRentRequests();
   const [isBenefitsOpen, setIsBenefitsOpen] = useState(false);
   const [isSplashOpen, setIsSplashOpen] = useState(false);
@@ -162,7 +166,11 @@ export const DashboardPage: React.FC = () => {
             </button>
 
             <button
-              onClick={() => refetch()}
+              onClick={() => {
+                refetch();
+                queryClient.invalidateQueries({ queryKey: ["mat"] });
+                queryClient.invalidateQueries({ queryKey: RENTER_KEYS.requests });
+              }}
               disabled={isRefetching}
               className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border border-border bg-card hover:bg-muted text-foreground transition-colors disabled:opacity-50"
             >
@@ -190,6 +198,8 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <RenterAlerts />
 
       {/* First-time renter callout (no requests yet) */}
       {!isLoadingRequests && requests.length === 0 && (
