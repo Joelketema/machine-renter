@@ -1,0 +1,278 @@
+﻿kind,code,english,amharic
+category,CEMENT,Cement,ሲሚንቶ
+category,READY_MIX_CONCRETE,Ready-mix concrete,ዝግጁ ኮንክሪት
+category,PRECAST_CONCRETE,Precast concrete,ቅድመ-ተሰሪ ኮንክሪት
+category,CONCRETE_BLOCKS,Concrete blocks,የኮንክሪት ብሎኬት
+category,CONCRETE_PIPES,Concrete pipes,የኮንክሪት ቱቦዎች
+category,CONCRETE_ADDITIVES,Concrete additives,የኮንክሪት ተጨማሪዎች
+category,SAND,Sand,አሸዋ
+category,GRAVEL,Gravel,ጠጠር
+category,AGGREGATES,Aggregates,ገረጋንቲ (አግሪጌት)
+category,CRUSHED_STONE,Crushed stone,የተፈጨ ድንጋይ
+category,LIMESTONE,Limestone,የኖራ ድንጋይ
+category,LATERITE,Laterite,ቀይ አፈር (ላተራይት)
+category,FILLING_MATERIAL,Filling material,የሙሌት አፈር
+category,TOPSOIL,Topsoil,የላይኛው አፈር
+category,REINFORCEMENT_STEEL,Reinforcement steel,ፌሮ ብረት
+category,STRUCTURAL_STEEL,Structural steel,የግንባታ ብረት
+category,STEEL_PIPES,Steel pipes,የብረት ቱቦዎች
+category,STEEL_SHEETS,Steel sheets,የብረት ሉሆች
+category,ALUMINUM,Aluminum,አሉሚኒየም
+category,METAL_PROFILES,Metal profiles,የብረት ፕሮፋይሎች
+category,WIRE_AND_MESH,Wire and mesh,ሽቦ እና መረብ
+category,NAILS_AND_FASTENERS,Nails and fasteners,ምስማርና ማያያዣዎች
+category,BRICKS,Bricks,ጡብ
+category,HOLLOW_BLOCKS,Hollow blocks,ባዶ ብሎኬት
+category,SOLID_BLOCKS,Solid blocks,ሙሉ ብሎኬት
+category,STONE,Stone,ድንጋይ
+category,MARBLE,Marble,እብነ በረድ
+category,GRANITE,Granite,ግራናይት
+category,ROOFING_SHEETS,Roofing sheets,ቆርቆሮ
+category,ROOF_TILES,Roof tiles,የጣሪያ ንጣፍ
+category,ROOFING_ACCESSORIES,Roofing accessories,የጣሪያ መለዋወጫዎች
+category,ROOFING_MEMBRANES,Roofing membranes,የጣሪያ ውሃ መከላከያ ሽፋን
+category,TIMBER,Timber,እንጨት
+category,PLYWOOD,Plywood,ኮምፔንሳቶ
+category,MDF_AND_PARTICLE_BOARD,MDF and particle board,ኤምዲኤፍ እና ቺፕውድ
+category,WOODEN_PANELS,Wooden panels,የእንጨት ፓነሎች
+category,CERAMIC_TILES,Ceramic tiles,ሴራሚክ
+category,PORCELAIN_TILES,Porcelain tiles,ፖርሲሊን ንጣፍ
+category,FLOORING_MATERIALS,Flooring materials,የወለል ንጣፍ ዕቃዎች
+category,WALL_COVERINGS,Wall coverings,የግድግዳ መሸፈኛዎች
+category,PAINTS_AND_COATINGS,Paints and coatings,ቀለምና ልባስ
+category,GYPSUM,Gypsum,ጂፕሰም
+category,PLASTER,Plaster,ልስን
+category,PUTTY,Putty,ፑቲ
+category,CEILING_MATERIALS,Ceiling materials,የኮርኒስ ዕቃዎች
+category,DOORS,Doors,በሮች
+category,WINDOWS,Windows,መስኮቶች
+category,GLASS,Glass,መስታወት
+category,ALUMINUM_FRAMES,Aluminum frames,የአሉሚኒየም ፍሬሞች
+category,DOOR_AND_WINDOW_ACCESSORIES,Door and window accessories,የበርና መስኮት መለዋወጫዎች
+category,PVC_PIPES,PVC pipes,የፒቪሲ ቱቦዎች
+category,HDPE_PIPES,HDPE pipes,የኤችዲፒኢ ቱቦዎች
+category,PPR_PIPES,PPR pipes,የፒፒአር ቱቦዎች
+category,GI_PIPES,GI pipes,የጂአይ (ገላቫናይዝድ) ቱቦዎች
+category,DRAINAGE_MATERIALS,Drainage materials,የፍሳሽ ማስወገጃ ዕቃዎች
+category,PLUMBING_FIXTURES,Plumbing fixtures,የቧንቧ ዕቃዎች
+category,SANITARY_WARE,Sanitary ware,የንፅህና ዕቃዎች
+category,WATER_TANKS,Water tanks,የውሃ ታንከሮች
+category,VALVES_AND_FITTINGS,Valves and fittings,ቫልቮችና ማገናኛዎች
+category,ELECTRICAL_CABLES,Electrical cables,የኤሌክትሪክ ኬብሎች
+category,ELECTRICAL_CONDUITS,Electrical conduits,የኤሌክትሪክ ኮንዱዊት ቱቦዎች
+category,SWITCHES_AND_SOCKETS,Switches and sockets,ማብሪያ ማጥፊያና ሶኬቶች
+category,LIGHTING_FIXTURES,Lighting fixtures,የመብራት ዕቃዎች
+category,DISTRIBUTION_BOARDS,Distribution boards,የኤሌክትሪክ ማከፋፈያ ሳጥኖች
+category,ELECTRICAL_ACCESSORIES,Electrical accessories,የኤሌክትሪክ መለዋወጫዎች
+category,WATERPROOFING_MATERIALS,Waterproofing materials,የውሃ መከላከያ ዕቃዎች
+category,THERMAL_INSULATION,Thermal insulation,የሙቀት መከላከያ
+category,SOUND_INSULATION,Sound insulation,የድምፅ መከላከያ
+category,BITUMEN,Bitumen,ሬንጅ (ቢትመን)
+category,SEALANTS_AND_ADHESIVES,Sealants and adhesives,ማሸጊያዎችና ማጣበቂያዎች
+category,ASPHALT,Asphalt,አስፋልት
+category,GEOTEXTILES,Geotextiles,ጂኦቴክስታይል
+category,ROAD_MARKING_MATERIALS,Road marking materials,የመንገድ ምልክት ማድረጊያ ዕቃዎች
+category,ROAD_BARRIERS,Road barriers,የመንገድ መከለያዎች
+category,PAVING_BLOCKS,Paving blocks,የመንገድ ንጣፍ ብሎኬት (ኮብልስቶን)
+category,KERBSTONES,Kerbstones,የመንገድ ጠርዝ ድንጋይ (ከርብስቶን)
+category,CONSTRUCTION_CHEMICALS,Construction chemicals,የግንባታ ኬሚካሎች
+category,ADHESIVES,Adhesives,ማጣበቂያዎች
+category,LUBRICANTS,Lubricants,ቅባቶች
+category,FASTENERS,Fasteners,ማያያዣዎች (ብሎንና ሚስማር)
+category,OTHER,Other,ሌሎች
+term,,adhesive,ማጣበቂያ
+term,,admixture,የኮንክሪት ተጨማሪ
+term,,aggregate,ገረጋንቲ
+term,,aggregates,ገረጋንቲ
+term,,aluminium,አሉሚኒየም
+term,,aluminum,አሉሚኒየም
+term,,angle,ማዕዘን ብረት (አንግል)
+term,,angle iron,ማዕዘን ብረት (አንግል)
+term,,asphalt,አስፋልት
+term,,barbed wire,የሾህ ሽቦ
+term,,basalt,ባዛልት
+term,,basaltic stone,ባዛልት ድንጋይ
+term,,beam,ቢም
+term,,beam timber,ማገር
+term,,binding wire,የማሰሪያ ሽቦ
+term,,bitumen,ሬንጅ
+term,,black soil,ጥቁር አፈር
+term,,block,ብሎኬት
+term,,blocks,ብሎኬት
+term,,bolt,ብሎን
+term,,bolts,ብሎኖች
+term,,breaker,ብሬከር
+term,,brick,ጡብ
+term,,bricks,ጡብ
+term,,bulb,አምፖል
+term,,cable,ኬብል
+term,,ceiling,ኮርኒስ
+term,,cement,ሲሚንቶ
+term,,ceramic,ሴራሚክ
+term,,ceramic floor tile,የወለል ሴራሚክ
+term,,ceramic tile,ሴራሚክ
+term,,ceramic wall tile,የግድግዳ ሴራሚክ
+term,,chain link,የሰንሰለት አጥር ሽቦ
+term,,channel,ቻነል ብረት
+term,,chipwood,ቺፕውድ
+term,,circuit breaker,ብሬከር
+term,,coarse sand,ሻካራ አሸዋ
+term,,cobblestone,ኮብልስቶን
+term,,concrete,ኮንክሪት
+term,,concrete block,የኮንክሪት ብሎኬት
+term,,concrete pipe,የኮንክሪት ቱቦ
+term,,conduit,ኮንዱዊት ቱቦ
+term,,corrugated iron sheet,ቆርቆሮ
+term,,corrugated roofing sheet,ቆርቆሮ
+term,,corrugated sheet,ቆርቆሮ
+term,,crushed rock,የተፈጨ ድንጋይ
+term,,crushed stone,የተፈጨ ድንጋይ
+term,,culvert,ከልቨርት ቱቦ
+term,,curbstone,የመንገድ ጠርዝ ድንጋይ
+term,,cut stone,የተጠረበ ድንጋይ
+term,,deformed bar,ፌሮ ብረት
+term,,diesel,ናፍጣ
+term,,distribution board,የኤሌክትሪክ ማከፋፈያ ሳጥን
+term,,door,በር
+term,,doors,በሮች
+term,,down pipe,የውሃ ማውረጃ ቱቦ
+term,,ega sheet,ኢጋ ቆርቆሮ
+term,,elbow,ኤልቦ (መታጠፊያ)
+term,,electrical cable,የኤሌክትሪክ ኬብል
+term,,emulsion paint,የውሃ ቀለም
+term,,enamel,ኢናሜል ቀለም
+term,,engine oil,የሞተር ዘይት
+term,,eucalyptus,ባሕር ዛፍ
+term,,eucalyptus timber,የባሕር ዛፍ እንጨት
+term,,faucet,የውሃ ቧንቧ
+term,,fill,የሙሌት አፈር
+term,,filling material,የሙሌት አፈር
+term,,fine sand,ልም አሸዋ
+term,,fitting,ማገናኛ
+term,,fittings,ማገናኛዎች
+term,,flat bar,ጠፍጣፋ ብረት
+term,,formwork,የቅርጽ ሥራ ጣውላ
+term,,galvanized pipe,ገላቫናይዝድ ቱቦ
+term,,gate valve,የበር ቫልቭ
+term,,geotextile,ጂኦቴክስታይል
+term,,gi pipe,የጂአይ ቱቦ
+term,,glass,መስታወት
+term,,glue,ማጣበቂያ
+term,,granite,ግራናይት
+term,,gravel,ጠጠር
+term,,grease,ግሪስ
+term,,guardrail,የመንገድ መከለያ
+term,,gutter,የውሃ ማውረጃ (ጉተር)
+term,,gypsum,ጂፕሰም
+term,,gypsum board,የጂፕሰም ቦርድ
+term,,handle,እጀታ
+term,,hdpe pipe,የኤችዲፒኢ ቱቦ
+term,,hinge,ማጠፊያ
+term,,hollow block,ባዶ ብሎኬት
+term,,hollow blocks,ባዶ ብሎኬት
+term,,i-beam,አይ-ቢም ብረት
+term,,insulation,መከላከያ
+term,,kerbstone,የመንገድ ጠርዝ ድንጋይ
+term,,lamp,መብራት
+term,,laterite,ቀይ አፈር
+term,,led,ኤልኢዲ መብራት
+term,,light,መብራት
+term,,lime,ኖራ
+term,,limestone,የኖራ ድንጋይ
+term,,lock,ቁልፍ
+term,,lubricant,ቅባት
+term,,manhole,ማንሆል
+term,,marble,እብነ በረድ
+term,,masonry stone,የግንብ ድንጋይ
+term,,mdf,ኤምዲኤፍ
+term,,membrane,የውሃ መከላከያ ሽፋን
+term,,mesh,መረብ
+term,,metal door,የብረት በር
+term,,mirror,መስታወት (መስተዋት)
+term,,nail,ምስማር
+term,,nails,ምስማር
+term,,nut,ኑት
+term,,oil,ዘይት
+term,,oil paint,የዘይት ቀለም
+term,,opc,መደበኛ ፖርትላንድ ሲሚንቶ (OPC)
+term,,ordinary portland cement,መደበኛ ፖርትላንድ ሲሚንቶ
+term,,other,ሌሎች
+term,,paint,ቀለም
+term,,parquet,ፓርኬ
+term,,particle board,ቺፕውድ
+term,,paving block,የመንገድ ንጣፍ ብሎኬት
+term,,pipe,ቱቦ
+term,,pipes,ቱቦዎች
+term,,plank,ጣውላ
+term,,plaster,ልስን
+term,,plywood,ኮምፔንሳቶ
+term,,porcelain,ፖርሲሊን
+term,,porcelain tile,ፖርሲሊን ንጣፍ
+term,,portland cement,ፖርትላንድ ሲሚንቶ
+term,,pozzolana cement,ፖዞላና ሲሚንቶ
+term,,ppc,ፖዞላና ፖርትላንድ ሲሚንቶ (PPC)
+term,,ppr pipe,የፒፒአር ቱቦ
+term,,primer,ፕራይመር
+term,,profile,ፕሮፋይል
+term,,putty,ፑቲ
+term,,pvc pipe,የፒቪሲ ቱቦ
+term,,ready mix concrete,ዝግጁ ኮንክሪት
+term,,ready-mix,ዝግጁ ኮንክሪት
+term,,ready-mix concrete,ዝግጁ ኮንክሪት
+term,,rebar,ፌሮ ብረት
+term,,red sand,ቀይ አሸዋ
+term,,reinforcement bar,ፌሮ ብረት
+term,,rhs,አራት ማዕዘን ቱቦ ብረት (RHS)
+term,,ribbed bar,ፌሮ ብረት
+term,,ridge cap,የጣሪያ ክዳን (ሪጅ)
+term,,river sand,የወንዝ አሸዋ
+term,,road marking paint,የመንገድ ምልክት ቀለም
+term,,roof tile,የጣሪያ ንጣፍ
+term,,roofing sheet,ቆርቆሮ
+term,,round bar,ክብ ብረት
+term,,sand,አሸዋ
+term,,screw,ብሎን
+term,,screws,ብሎኖች
+term,,sealant,ማሸጊያ
+term,,selected material,የተመረጠ የሙሌት አፈር
+term,,sheet metal,የብረት ሉህ
+term,,shower,ሻወር
+term,,shs,ካሬ ቱቦ ብረት (SHS)
+term,,silicone,ሲሊኮን
+term,,sink,ማጠቢያ
+term,,socket,ሶኬት
+term,,soil,አፈር
+term,,solid block,ሙሉ ብሎኬት
+term,,steel,ብረት
+term,,steel bar,ፌሮ ብረት
+term,,steel pipe,የብረት ቱቦ
+term,,steel sheet,የብረት ሉህ
+term,,stone,ድንጋይ
+term,,switch,ማብሪያ ማጥፊያ
+term,,tank,ታንከር
+term,,tap,የውሃ ቧንቧ
+term,,tee,ቲ ማገናኛ
+term,,tempered glass,ጠንካራ መስታወት
+term,,terrazzo,ቴራዞ
+term,,tile,ንጣፍ
+term,,tile adhesive,የሴራሚክ ማጣበቂያ
+term,,tiles,ንጣፍ
+term,,timber,እንጨት
+term,,toilet,መፀዳጃ ቤት (ሽንት ቤት)
+term,,topsoil,የላይኛው አፈር
+term,,valve,ቫልቭ
+term,,varnish,ቫርኒሽ
+term,,wash basin,የእጅ መታጠቢያ
+term,,washer,ዋሸር
+term,,water based paint,የውሃ ቀለም
+term,,water tank,የውሃ ታንከር
+term,,waterproofing,የውሃ መከላከያ
+term,,wc,መፀዳጃ (WC)
+term,,white cement,ነጭ ሲሚንቶ
+term,,window,መስኮት
+term,,windows,መስኮቶች
+term,,wire,ሽቦ
+term,,wire mesh,የሽቦ መረብ
+term,,wood,እንጨት
+term,,wooden door,የእንጨት በር
+term,,zigba,ዝግባ

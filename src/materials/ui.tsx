@@ -7,6 +7,22 @@ import { getRegionLabel } from "@/utils/regions";
 import { MLocation, MRequest, useActiveMaterialContracts, usePendingQuoteRequests } from "./api";
 import { MATERIAL_PORTAL } from "./config";
 import { fill, useMT } from "./text";
+import { categoryLabel, materialName } from "@/i18n/materialNames";
+
+/** A material (sub-category) name in the current language; unknown names stay in English. */
+export const MaterialName: React.FC<{ name?: string | null; fallback?: string }> = ({ name, fallback = "" }) => {
+  const { lang } = useLanguage();
+  return <>{materialName(name, lang) || fallback}</>;
+};
+
+/** Translators for material and category names in the current language. */
+export const useMaterialNames = () => {
+  const { lang } = useLanguage();
+  return {
+    mat: (name?: string | null) => materialName(name, lang),
+    cat: (code?: string | null) => categoryLabel(code, lang),
+  };
+};
 
 export const enumText = (v?: string | null) => (v ? formatTypeName(v) : "");
 

@@ -1,0 +1,1197 @@
+{
+  "description": "Fetann Machine: English and Amharic names for material categories (enum codes) and common material (sub-category) terms. Unknown terms stay in English.",
+  "version": "2026-11-14",
+  "categories": [
+    {
+      "code": "CEMENT",
+      "en": "Cement",
+      "am": "ሲሚንቶ"
+    },
+    {
+      "code": "READY_MIX_CONCRETE",
+      "en": "Ready-mix concrete",
+      "am": "ዝግጁ ኮንክሪት"
+    },
+    {
+      "code": "PRECAST_CONCRETE",
+      "en": "Precast concrete",
+      "am": "ቅድመ-ተሰሪ ኮንክሪት"
+    },
+    {
+      "code": "CONCRETE_BLOCKS",
+      "en": "Concrete blocks",
+      "am": "የኮንክሪት ብሎኬት"
+    },
+    {
+      "code": "CONCRETE_PIPES",
+      "en": "Concrete pipes",
+      "am": "የኮንክሪት ቱቦዎች"
+    },
+    {
+      "code": "CONCRETE_ADDITIVES",
+      "en": "Concrete additives",
+      "am": "የኮንክሪት ተጨማሪዎች"
+    },
+    {
+      "code": "SAND",
+      "en": "Sand",
+      "am": "አሸዋ"
+    },
+    {
+      "code": "GRAVEL",
+      "en": "Gravel",
+      "am": "ጠጠር"
+    },
+    {
+      "code": "AGGREGATES",
+      "en": "Aggregates",
+      "am": "ገረጋንቲ (አግሪጌት)"
+    },
+    {
+      "code": "CRUSHED_STONE",
+      "en": "Crushed stone",
+      "am": "የተፈጨ ድንጋይ"
+    },
+    {
+      "code": "LIMESTONE",
+      "en": "Limestone",
+      "am": "የኖራ ድንጋይ"
+    },
+    {
+      "code": "LATERITE",
+      "en": "Laterite",
+      "am": "ቀይ አፈር (ላተራይት)"
+    },
+    {
+      "code": "FILLING_MATERIAL",
+      "en": "Filling material",
+      "am": "የሙሌት አፈር"
+    },
+    {
+      "code": "TOPSOIL",
+      "en": "Topsoil",
+      "am": "የላይኛው አፈር"
+    },
+    {
+      "code": "REINFORCEMENT_STEEL",
+      "en": "Reinforcement steel",
+      "am": "ፌሮ ብረት"
+    },
+    {
+      "code": "STRUCTURAL_STEEL",
+      "en": "Structural steel",
+      "am": "የግንባታ ብረት"
+    },
+    {
+      "code": "STEEL_PIPES",
+      "en": "Steel pipes",
+      "am": "የብረት ቱቦዎች"
+    },
+    {
+      "code": "STEEL_SHEETS",
+      "en": "Steel sheets",
+      "am": "የብረት ሉሆች"
+    },
+    {
+      "code": "ALUMINUM",
+      "en": "Aluminum",
+      "am": "አሉሚኒየም"
+    },
+    {
+      "code": "METAL_PROFILES",
+      "en": "Metal profiles",
+      "am": "የብረት ፕሮፋይሎች"
+    },
+    {
+      "code": "WIRE_AND_MESH",
+      "en": "Wire and mesh",
+      "am": "ሽቦ እና መረብ"
+    },
+    {
+      "code": "NAILS_AND_FASTENERS",
+      "en": "Nails and fasteners",
+      "am": "ምስማርና ማያያዣዎች"
+    },
+    {
+      "code": "BRICKS",
+      "en": "Bricks",
+      "am": "ጡብ"
+    },
+    {
+      "code": "HOLLOW_BLOCKS",
+      "en": "Hollow blocks",
+      "am": "ባዶ ብሎኬት"
+    },
+    {
+      "code": "SOLID_BLOCKS",
+      "en": "Solid blocks",
+      "am": "ሙሉ ብሎኬት"
+    },
+    {
+      "code": "STONE",
+      "en": "Stone",
+      "am": "ድንጋይ"
+    },
+    {
+      "code": "MARBLE",
+      "en": "Marble",
+      "am": "እብነ በረድ"
+    },
+    {
+      "code": "GRANITE",
+      "en": "Granite",
+      "am": "ግራናይት"
+    },
+    {
+      "code": "ROOFING_SHEETS",
+      "en": "Roofing sheets",
+      "am": "ቆርቆሮ"
+    },
+    {
+      "code": "ROOF_TILES",
+      "en": "Roof tiles",
+      "am": "የጣሪያ ንጣፍ"
+    },
+    {
+      "code": "ROOFING_ACCESSORIES",
+      "en": "Roofing accessories",
+      "am": "የጣሪያ መለዋወጫዎች"
+    },
+    {
+      "code": "ROOFING_MEMBRANES",
+      "en": "Roofing membranes",
+      "am": "የጣሪያ ውሃ መከላከያ ሽፋን"
+    },
+    {
+      "code": "TIMBER",
+      "en": "Timber",
+      "am": "እንጨት"
+    },
+    {
+      "code": "PLYWOOD",
+      "en": "Plywood",
+      "am": "ኮምፔንሳቶ"
+    },
+    {
+      "code": "MDF_AND_PARTICLE_BOARD",
+      "en": "MDF and particle board",
+      "am": "ኤምዲኤፍ እና ቺፕውድ"
+    },
+    {
+      "code": "WOODEN_PANELS",
+      "en": "Wooden panels",
+      "am": "የእንጨት ፓነሎች"
+    },
+    {
+      "code": "CERAMIC_TILES",
+      "en": "Ceramic tiles",
+      "am": "ሴራሚክ"
+    },
+    {
+      "code": "PORCELAIN_TILES",
+      "en": "Porcelain tiles",
+      "am": "ፖርሲሊን ንጣፍ"
+    },
+    {
+      "code": "FLOORING_MATERIALS",
+      "en": "Flooring materials",
+      "am": "የወለል ንጣፍ ዕቃዎች"
+    },
+    {
+      "code": "WALL_COVERINGS",
+      "en": "Wall coverings",
+      "am": "የግድግዳ መሸፈኛዎች"
+    },
+    {
+      "code": "PAINTS_AND_COATINGS",
+      "en": "Paints and coatings",
+      "am": "ቀለምና ልባስ"
+    },
+    {
+      "code": "GYPSUM",
+      "en": "Gypsum",
+      "am": "ጂፕሰም"
+    },
+    {
+      "code": "PLASTER",
+      "en": "Plaster",
+      "am": "ልስን"
+    },
+    {
+      "code": "PUTTY",
+      "en": "Putty",
+      "am": "ፑቲ"
+    },
+    {
+      "code": "CEILING_MATERIALS",
+      "en": "Ceiling materials",
+      "am": "የኮርኒስ ዕቃዎች"
+    },
+    {
+      "code": "DOORS",
+      "en": "Doors",
+      "am": "በሮች"
+    },
+    {
+      "code": "WINDOWS",
+      "en": "Windows",
+      "am": "መስኮቶች"
+    },
+    {
+      "code": "GLASS",
+      "en": "Glass",
+      "am": "መስታወት"
+    },
+    {
+      "code": "ALUMINUM_FRAMES",
+      "en": "Aluminum frames",
+      "am": "የአሉሚኒየም ፍሬሞች"
+    },
+    {
+      "code": "DOOR_AND_WINDOW_ACCESSORIES",
+      "en": "Door and window accessories",
+      "am": "የበርና መስኮት መለዋወጫዎች"
+    },
+    {
+      "code": "PVC_PIPES",
+      "en": "PVC pipes",
+      "am": "የፒቪሲ ቱቦዎች"
+    },
+    {
+      "code": "HDPE_PIPES",
+      "en": "HDPE pipes",
+      "am": "የኤችዲፒኢ ቱቦዎች"
+    },
+    {
+      "code": "PPR_PIPES",
+      "en": "PPR pipes",
+      "am": "የፒፒአር ቱቦዎች"
+    },
+    {
+      "code": "GI_PIPES",
+      "en": "GI pipes",
+      "am": "የጂአይ (ገላቫናይዝድ) ቱቦዎች"
+    },
+    {
+      "code": "DRAINAGE_MATERIALS",
+      "en": "Drainage materials",
+      "am": "የፍሳሽ ማስወገጃ ዕቃዎች"
+    },
+    {
+      "code": "PLUMBING_FIXTURES",
+      "en": "Plumbing fixtures",
+      "am": "የቧንቧ ዕቃዎች"
+    },
+    {
+      "code": "SANITARY_WARE",
+      "en": "Sanitary ware",
+      "am": "የንፅህና ዕቃዎች"
+    },
+    {
+      "code": "WATER_TANKS",
+      "en": "Water tanks",
+      "am": "የውሃ ታንከሮች"
+    },
+    {
+      "code": "VALVES_AND_FITTINGS",
+      "en": "Valves and fittings",
+      "am": "ቫልቮችና ማገናኛዎች"
+    },
+    {
+      "code": "ELECTRICAL_CABLES",
+      "en": "Electrical cables",
+      "am": "የኤሌክትሪክ ኬብሎች"
+    },
+    {
+      "code": "ELECTRICAL_CONDUITS",
+      "en": "Electrical conduits",
+      "am": "የኤሌክትሪክ ኮንዱዊት ቱቦዎች"
+    },
+    {
+      "code": "SWITCHES_AND_SOCKETS",
+      "en": "Switches and sockets",
+      "am": "ማብሪያ ማጥፊያና ሶኬቶች"
+    },
+    {
+      "code": "LIGHTING_FIXTURES",
+      "en": "Lighting fixtures",
+      "am": "የመብራት ዕቃዎች"
+    },
+    {
+      "code": "DISTRIBUTION_BOARDS",
+      "en": "Distribution boards",
+      "am": "የኤሌክትሪክ ማከፋፈያ ሳጥኖች"
+    },
+    {
+      "code": "ELECTRICAL_ACCESSORIES",
+      "en": "Electrical accessories",
+      "am": "የኤሌክትሪክ መለዋወጫዎች"
+    },
+    {
+      "code": "WATERPROOFING_MATERIALS",
+      "en": "Waterproofing materials",
+      "am": "የውሃ መከላከያ ዕቃዎች"
+    },
+    {
+      "code": "THERMAL_INSULATION",
+      "en": "Thermal insulation",
+      "am": "የሙቀት መከላከያ"
+    },
+    {
+      "code": "SOUND_INSULATION",
+      "en": "Sound insulation",
+      "am": "የድምፅ መከላከያ"
+    },
+    {
+      "code": "BITUMEN",
+      "en": "Bitumen",
+      "am": "ሬንጅ (ቢትመን)"
+    },
+    {
+      "code": "SEALANTS_AND_ADHESIVES",
+      "en": "Sealants and adhesives",
+      "am": "ማሸጊያዎችና ማጣበቂያዎች"
+    },
+    {
+      "code": "ASPHALT",
+      "en": "Asphalt",
+      "am": "አስፋልት"
+    },
+    {
+      "code": "GEOTEXTILES",
+      "en": "Geotextiles",
+      "am": "ጂኦቴክስታይል"
+    },
+    {
+      "code": "ROAD_MARKING_MATERIALS",
+      "en": "Road marking materials",
+      "am": "የመንገድ ምልክት ማድረጊያ ዕቃዎች"
+    },
+    {
+      "code": "ROAD_BARRIERS",
+      "en": "Road barriers",
+      "am": "የመንገድ መከለያዎች"
+    },
+    {
+      "code": "PAVING_BLOCKS",
+      "en": "Paving blocks",
+      "am": "የመንገድ ንጣፍ ብሎኬት (ኮብልስቶን)"
+    },
+    {
+      "code": "KERBSTONES",
+      "en": "Kerbstones",
+      "am": "የመንገድ ጠርዝ ድንጋይ (ከርብስቶን)"
+    },
+    {
+      "code": "CONSTRUCTION_CHEMICALS",
+      "en": "Construction chemicals",
+      "am": "የግንባታ ኬሚካሎች"
+    },
+    {
+      "code": "ADHESIVES",
+      "en": "Adhesives",
+      "am": "ማጣበቂያዎች"
+    },
+    {
+      "code": "LUBRICANTS",
+      "en": "Lubricants",
+      "am": "ቅባቶች"
+    },
+    {
+      "code": "FASTENERS",
+      "en": "Fasteners",
+      "am": "ማያያዣዎች (ብሎንና ሚስማር)"
+    },
+    {
+      "code": "OTHER",
+      "en": "Other",
+      "am": "ሌሎች"
+    }
+  ],
+  "terms": [
+    {
+      "en": "adhesive",
+      "am": "ማጣበቂያ"
+    },
+    {
+      "en": "admixture",
+      "am": "የኮንክሪት ተጨማሪ"
+    },
+    {
+      "en": "aggregate",
+      "am": "ገረጋንቲ"
+    },
+    {
+      "en": "aggregates",
+      "am": "ገረጋንቲ"
+    },
+    {
+      "en": "aluminium",
+      "am": "አሉሚኒየም"
+    },
+    {
+      "en": "aluminum",
+      "am": "አሉሚኒየም"
+    },
+    {
+      "en": "angle",
+      "am": "ማዕዘን ብረት (አንግል)"
+    },
+    {
+      "en": "angle iron",
+      "am": "ማዕዘን ብረት (አንግል)"
+    },
+    {
+      "en": "asphalt",
+      "am": "አስፋልት"
+    },
+    {
+      "en": "barbed wire",
+      "am": "የሾህ ሽቦ"
+    },
+    {
+      "en": "basalt",
+      "am": "ባዛልት"
+    },
+    {
+      "en": "basaltic stone",
+      "am": "ባዛልት ድንጋይ"
+    },
+    {
+      "en": "beam",
+      "am": "ቢም"
+    },
+    {
+      "en": "beam timber",
+      "am": "ማገር"
+    },
+    {
+      "en": "binding wire",
+      "am": "የማሰሪያ ሽቦ"
+    },
+    {
+      "en": "bitumen",
+      "am": "ሬንጅ"
+    },
+    {
+      "en": "black soil",
+      "am": "ጥቁር አፈር"
+    },
+    {
+      "en": "block",
+      "am": "ብሎኬት"
+    },
+    {
+      "en": "blocks",
+      "am": "ብሎኬት"
+    },
+    {
+      "en": "bolt",
+      "am": "ብሎን"
+    },
+    {
+      "en": "bolts",
+      "am": "ብሎኖች"
+    },
+    {
+      "en": "breaker",
+      "am": "ብሬከር"
+    },
+    {
+      "en": "brick",
+      "am": "ጡብ"
+    },
+    {
+      "en": "bricks",
+      "am": "ጡብ"
+    },
+    {
+      "en": "bulb",
+      "am": "አምፖል"
+    },
+    {
+      "en": "cable",
+      "am": "ኬብል"
+    },
+    {
+      "en": "ceiling",
+      "am": "ኮርኒስ"
+    },
+    {
+      "en": "cement",
+      "am": "ሲሚንቶ"
+    },
+    {
+      "en": "ceramic",
+      "am": "ሴራሚክ"
+    },
+    {
+      "en": "ceramic floor tile",
+      "am": "የወለል ሴራሚክ"
+    },
+    {
+      "en": "ceramic tile",
+      "am": "ሴራሚክ"
+    },
+    {
+      "en": "ceramic wall tile",
+      "am": "የግድግዳ ሴራሚክ"
+    },
+    {
+      "en": "chain link",
+      "am": "የሰንሰለት አጥር ሽቦ"
+    },
+    {
+      "en": "channel",
+      "am": "ቻነል ብረት"
+    },
+    {
+      "en": "chipwood",
+      "am": "ቺፕውድ"
+    },
+    {
+      "en": "circuit breaker",
+      "am": "ብሬከር"
+    },
+    {
+      "en": "coarse sand",
+      "am": "ሻካራ አሸዋ"
+    },
+    {
+      "en": "cobblestone",
+      "am": "ኮብልስቶን"
+    },
+    {
+      "en": "concrete",
+      "am": "ኮንክሪት"
+    },
+    {
+      "en": "concrete block",
+      "am": "የኮንክሪት ብሎኬት"
+    },
+    {
+      "en": "concrete pipe",
+      "am": "የኮንክሪት ቱቦ"
+    },
+    {
+      "en": "conduit",
+      "am": "ኮንዱዊት ቱቦ"
+    },
+    {
+      "en": "corrugated iron sheet",
+      "am": "ቆርቆሮ"
+    },
+    {
+      "en": "corrugated roofing sheet",
+      "am": "ቆርቆሮ"
+    },
+    {
+      "en": "corrugated sheet",
+      "am": "ቆርቆሮ"
+    },
+    {
+      "en": "crushed rock",
+      "am": "የተፈጨ ድንጋይ"
+    },
+    {
+      "en": "crushed stone",
+      "am": "የተፈጨ ድንጋይ"
+    },
+    {
+      "en": "culvert",
+      "am": "ከልቨርት ቱቦ"
+    },
+    {
+      "en": "curbstone",
+      "am": "የመንገድ ጠርዝ ድንጋይ"
+    },
+    {
+      "en": "cut stone",
+      "am": "የተጠረበ ድንጋይ"
+    },
+    {
+      "en": "deformed bar",
+      "am": "ፌሮ ብረት"
+    },
+    {
+      "en": "diesel",
+      "am": "ናፍጣ"
+    },
+    {
+      "en": "distribution board",
+      "am": "የኤሌክትሪክ ማከፋፈያ ሳጥን"
+    },
+    {
+      "en": "door",
+      "am": "በር"
+    },
+    {
+      "en": "doors",
+      "am": "በሮች"
+    },
+    {
+      "en": "down pipe",
+      "am": "የውሃ ማውረጃ ቱቦ"
+    },
+    {
+      "en": "ega sheet",
+      "am": "ኢጋ ቆርቆሮ"
+    },
+    {
+      "en": "elbow",
+      "am": "ኤልቦ (መታጠፊያ)"
+    },
+    {
+      "en": "electrical cable",
+      "am": "የኤሌክትሪክ ኬብል"
+    },
+    {
+      "en": "emulsion paint",
+      "am": "የውሃ ቀለም"
+    },
+    {
+      "en": "enamel",
+      "am": "ኢናሜል ቀለም"
+    },
+    {
+      "en": "engine oil",
+      "am": "የሞተር ዘይት"
+    },
+    {
+      "en": "eucalyptus",
+      "am": "ባሕር ዛፍ"
+    },
+    {
+      "en": "eucalyptus timber",
+      "am": "የባሕር ዛፍ እንጨት"
+    },
+    {
+      "en": "faucet",
+      "am": "የውሃ ቧንቧ"
+    },
+    {
+      "en": "fill",
+      "am": "የሙሌት አፈር"
+    },
+    {
+      "en": "filling material",
+      "am": "የሙሌት አፈር"
+    },
+    {
+      "en": "fine sand",
+      "am": "ልም አሸዋ"
+    },
+    {
+      "en": "fitting",
+      "am": "ማገናኛ"
+    },
+    {
+      "en": "fittings",
+      "am": "ማገናኛዎች"
+    },
+    {
+      "en": "flat bar",
+      "am": "ጠፍጣፋ ብረት"
+    },
+    {
+      "en": "formwork",
+      "am": "የቅርጽ ሥራ ጣውላ"
+    },
+    {
+      "en": "galvanized pipe",
+      "am": "ገላቫናይዝድ ቱቦ"
+    },
+    {
+      "en": "gate valve",
+      "am": "የበር ቫልቭ"
+    },
+    {
+      "en": "geotextile",
+      "am": "ጂኦቴክስታይል"
+    },
+    {
+      "en": "gi pipe",
+      "am": "የጂአይ ቱቦ"
+    },
+    {
+      "en": "glass",
+      "am": "መስታወት"
+    },
+    {
+      "en": "glue",
+      "am": "ማጣበቂያ"
+    },
+    {
+      "en": "granite",
+      "am": "ግራናይት"
+    },
+    {
+      "en": "gravel",
+      "am": "ጠጠር"
+    },
+    {
+      "en": "grease",
+      "am": "ግሪስ"
+    },
+    {
+      "en": "guardrail",
+      "am": "የመንገድ መከለያ"
+    },
+    {
+      "en": "gutter",
+      "am": "የውሃ ማውረጃ (ጉተር)"
+    },
+    {
+      "en": "gypsum",
+      "am": "ጂፕሰም"
+    },
+    {
+      "en": "gypsum board",
+      "am": "የጂፕሰም ቦርድ"
+    },
+    {
+      "en": "handle",
+      "am": "እጀታ"
+    },
+    {
+      "en": "hdpe pipe",
+      "am": "የኤችዲፒኢ ቱቦ"
+    },
+    {
+      "en": "hinge",
+      "am": "ማጠፊያ"
+    },
+    {
+      "en": "hollow block",
+      "am": "ባዶ ብሎኬት"
+    },
+    {
+      "en": "hollow blocks",
+      "am": "ባዶ ብሎኬት"
+    },
+    {
+      "en": "i-beam",
+      "am": "አይ-ቢም ብረት"
+    },
+    {
+      "en": "insulation",
+      "am": "መከላከያ"
+    },
+    {
+      "en": "kerbstone",
+      "am": "የመንገድ ጠርዝ ድንጋይ"
+    },
+    {
+      "en": "lamp",
+      "am": "መብራት"
+    },
+    {
+      "en": "laterite",
+      "am": "ቀይ አፈር"
+    },
+    {
+      "en": "led",
+      "am": "ኤልኢዲ መብራት"
+    },
+    {
+      "en": "light",
+      "am": "መብራት"
+    },
+    {
+      "en": "lime",
+      "am": "ኖራ"
+    },
+    {
+      "en": "limestone",
+      "am": "የኖራ ድንጋይ"
+    },
+    {
+      "en": "lock",
+      "am": "ቁልፍ"
+    },
+    {
+      "en": "lubricant",
+      "am": "ቅባት"
+    },
+    {
+      "en": "manhole",
+      "am": "ማንሆል"
+    },
+    {
+      "en": "marble",
+      "am": "እብነ በረድ"
+    },
+    {
+      "en": "masonry stone",
+      "am": "የግንብ ድንጋይ"
+    },
+    {
+      "en": "mdf",
+      "am": "ኤምዲኤፍ"
+    },
+    {
+      "en": "membrane",
+      "am": "የውሃ መከላከያ ሽፋን"
+    },
+    {
+      "en": "mesh",
+      "am": "መረብ"
+    },
+    {
+      "en": "metal door",
+      "am": "የብረት በር"
+    },
+    {
+      "en": "mirror",
+      "am": "መስታወት (መስተዋት)"
+    },
+    {
+      "en": "nail",
+      "am": "ምስማር"
+    },
+    {
+      "en": "nails",
+      "am": "ምስማር"
+    },
+    {
+      "en": "nut",
+      "am": "ኑት"
+    },
+    {
+      "en": "oil",
+      "am": "ዘይት"
+    },
+    {
+      "en": "oil paint",
+      "am": "የዘይት ቀለም"
+    },
+    {
+      "en": "opc",
+      "am": "መደበኛ ፖርትላንድ ሲሚንቶ (OPC)"
+    },
+    {
+      "en": "ordinary portland cement",
+      "am": "መደበኛ ፖርትላንድ ሲሚንቶ"
+    },
+    {
+      "en": "other",
+      "am": "ሌሎች"
+    },
+    {
+      "en": "paint",
+      "am": "ቀለም"
+    },
+    {
+      "en": "parquet",
+      "am": "ፓርኬ"
+    },
+    {
+      "en": "particle board",
+      "am": "ቺፕውድ"
+    },
+    {
+      "en": "paving block",
+      "am": "የመንገድ ንጣፍ ብሎኬት"
+    },
+    {
+      "en": "pipe",
+      "am": "ቱቦ"
+    },
+    {
+      "en": "pipes",
+      "am": "ቱቦዎች"
+    },
+    {
+      "en": "plank",
+      "am": "ጣውላ"
+    },
+    {
+      "en": "plaster",
+      "am": "ልስን"
+    },
+    {
+      "en": "plywood",
+      "am": "ኮምፔንሳቶ"
+    },
+    {
+      "en": "porcelain",
+      "am": "ፖርሲሊን"
+    },
+    {
+      "en": "porcelain tile",
+      "am": "ፖርሲሊን ንጣፍ"
+    },
+    {
+      "en": "portland cement",
+      "am": "ፖርትላንድ ሲሚንቶ"
+    },
+    {
+      "en": "pozzolana cement",
+      "am": "ፖዞላና ሲሚንቶ"
+    },
+    {
+      "en": "ppc",
+      "am": "ፖዞላና ፖርትላንድ ሲሚንቶ (PPC)"
+    },
+    {
+      "en": "ppr pipe",
+      "am": "የፒፒአር ቱቦ"
+    },
+    {
+      "en": "primer",
+      "am": "ፕራይመር"
+    },
+    {
+      "en": "profile",
+      "am": "ፕሮፋይል"
+    },
+    {
+      "en": "putty",
+      "am": "ፑቲ"
+    },
+    {
+      "en": "pvc pipe",
+      "am": "የፒቪሲ ቱቦ"
+    },
+    {
+      "en": "ready mix concrete",
+      "am": "ዝግጁ ኮንክሪት"
+    },
+    {
+      "en": "ready-mix",
+      "am": "ዝግጁ ኮንክሪት"
+    },
+    {
+      "en": "ready-mix concrete",
+      "am": "ዝግጁ ኮንክሪት"
+    },
+    {
+      "en": "rebar",
+      "am": "ፌሮ ብረት"
+    },
+    {
+      "en": "red sand",
+      "am": "ቀይ አሸዋ"
+    },
+    {
+      "en": "reinforcement bar",
+      "am": "ፌሮ ብረት"
+    },
+    {
+      "en": "rhs",
+      "am": "አራት ማዕዘን ቱቦ ብረት (RHS)"
+    },
+    {
+      "en": "ribbed bar",
+      "am": "ፌሮ ብረት"
+    },
+    {
+      "en": "ridge cap",
+      "am": "የጣሪያ ክዳን (ሪጅ)"
+    },
+    {
+      "en": "river sand",
+      "am": "የወንዝ አሸዋ"
+    },
+    {
+      "en": "road marking paint",
+      "am": "የመንገድ ምልክት ቀለም"
+    },
+    {
+      "en": "roof tile",
+      "am": "የጣሪያ ንጣፍ"
+    },
+    {
+      "en": "roofing sheet",
+      "am": "ቆርቆሮ"
+    },
+    {
+      "en": "round bar",
+      "am": "ክብ ብረት"
+    },
+    {
+      "en": "sand",
+      "am": "አሸዋ"
+    },
+    {
+      "en": "screw",
+      "am": "ብሎን"
+    },
+    {
+      "en": "screws",
+      "am": "ብሎኖች"
+    },
+    {
+      "en": "sealant",
+      "am": "ማሸጊያ"
+    },
+    {
+      "en": "selected material",
+      "am": "የተመረጠ የሙሌት አፈር"
+    },
+    {
+      "en": "sheet metal",
+      "am": "የብረት ሉህ"
+    },
+    {
+      "en": "shower",
+      "am": "ሻወር"
+    },
+    {
+      "en": "shs",
+      "am": "ካሬ ቱቦ ብረት (SHS)"
+    },
+    {
+      "en": "silicone",
+      "am": "ሲሊኮን"
+    },
+    {
+      "en": "sink",
+      "am": "ማጠቢያ"
+    },
+    {
+      "en": "socket",
+      "am": "ሶኬት"
+    },
+    {
+      "en": "soil",
+      "am": "አፈር"
+    },
+    {
+      "en": "solid block",
+      "am": "ሙሉ ብሎኬት"
+    },
+    {
+      "en": "steel",
+      "am": "ብረት"
+    },
+    {
+      "en": "steel bar",
+      "am": "ፌሮ ብረት"
+    },
+    {
+      "en": "steel pipe",
+      "am": "የብረት ቱቦ"
+    },
+    {
+      "en": "steel sheet",
+      "am": "የብረት ሉህ"
+    },
+    {
+      "en": "stone",
+      "am": "ድንጋይ"
+    },
+    {
+      "en": "switch",
+      "am": "ማብሪያ ማጥፊያ"
+    },
+    {
+      "en": "tank",
+      "am": "ታንከር"
+    },
+    {
+      "en": "tap",
+      "am": "የውሃ ቧንቧ"
+    },
+    {
+      "en": "tee",
+      "am": "ቲ ማገናኛ"
+    },
+    {
+      "en": "tempered glass",
+      "am": "ጠንካራ መስታወት"
+    },
+    {
+      "en": "terrazzo",
+      "am": "ቴራዞ"
+    },
+    {
+      "en": "tile",
+      "am": "ንጣፍ"
+    },
+    {
+      "en": "tile adhesive",
+      "am": "የሴራሚክ ማጣበቂያ"
+    },
+    {
+      "en": "tiles",
+      "am": "ንጣፍ"
+    },
+    {
+      "en": "timber",
+      "am": "እንጨት"
+    },
+    {
+      "en": "toilet",
+      "am": "መፀዳጃ ቤት (ሽንት ቤት)"
+    },
+    {
+      "en": "topsoil",
+      "am": "የላይኛው አፈር"
+    },
+    {
+      "en": "valve",
+      "am": "ቫልቭ"
+    },
+    {
+      "en": "varnish",
+      "am": "ቫርኒሽ"
+    },
+    {
+      "en": "wash basin",
+      "am": "የእጅ መታጠቢያ"
+    },
+    {
+      "en": "washer",
+      "am": "ዋሸር"
+    },
+    {
+      "en": "water based paint",
+      "am": "የውሃ ቀለም"
+    },
+    {
+      "en": "water tank",
+      "am": "የውሃ ታንከር"
+    },
+    {
+      "en": "waterproofing",
+      "am": "የውሃ መከላከያ"
+    },
+    {
+      "en": "wc",
+      "am": "መፀዳጃ (WC)"
+    },
+    {
+      "en": "white cement",
+      "am": "ነጭ ሲሚንቶ"
+    },
+    {
+      "en": "window",
+      "am": "መስኮት"
+    },
+    {
+      "en": "windows",
+      "am": "መስኮቶች"
+    },
+    {
+      "en": "wire",
+      "am": "ሽቦ"
+    },
+    {
+      "en": "wire mesh",
+      "am": "የሽቦ መረብ"
+    },
+    {
+      "en": "wood",
+      "am": "እንጨት"
+    },
+    {
+      "en": "wooden door",
+      "am": "የእንጨት በር"
+    },
+    {
+      "en": "zigba",
+      "am": "ዝግባ"
+    }
+  ]
+}

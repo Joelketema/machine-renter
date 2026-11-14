@@ -42,7 +42,7 @@ import {
   money,
   qtyText,
   serverMessage,
-  usePlaceText,
+  usePlaceText, MaterialName
 } from "./ui";
 
 const PAGE_SIZE = 20;
@@ -67,7 +67,7 @@ export const RequestSummary: React.FC<{ request?: MRequest | null; linkToDetail?
                 `#${r.id}`
               )}
             </Info>
-            <Info label={c.material}>{r.subCategory?.name}</Info>
+            <Info label={c.material}><MaterialName name={r.subCategory?.name} /></Info>
             <Info label={c.brand}>{r.brand?.name}</Info>
             <Info label={c.quantity}>{qtyText(r)}</Info>
             <Info label={c.location}>{place(r)}</Info>
@@ -150,7 +150,7 @@ export const MaterialRequestsPage: React.FC = () => {
                 >
                   <span className="font-bold text-foreground">#{r.id}</span>
                   <span className="min-w-0">
-                    <span className="block font-semibold text-foreground truncate">{r.subCategory?.name || "—"}</span>
+                    <span className="block font-semibold text-foreground truncate"><MaterialName name={r.subCategory?.name} fallback="—" /></span>
                     <span className="block text-[11px] text-muted-foreground truncate">
                       {[r.brand?.name, dateTime(r.dateCreated)].filter(Boolean).join(" · ")}
                     </span>
@@ -194,7 +194,7 @@ const SubCategoryPicker: React.FC<{ value: MSubCategory | null; onChange: (s: MS
   if (value)
     return (
       <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-primary/40 bg-primary/5 text-xs">
-        <span className="font-semibold text-foreground truncate">{value.name}</span>
+        <span className="font-semibold text-foreground truncate"><MaterialName name={value.name} /></span>
         <button type="button" onClick={() => onChange(null)} className="inline-flex items-center gap-1 font-bold text-primary hover:underline">
           <X className="w-3.5 h-3.5" /> {f.change}
         </button>
@@ -234,7 +234,7 @@ const SubCategoryPicker: React.FC<{ value: MSubCategory | null; onChange: (s: MS
                 onClick={() => onChange(s)}
                 className="w-full text-left px-3 py-2 border-b border-border/60 last:border-0 hover:bg-muted/60 font-semibold text-foreground"
               >
-                {s.name}
+                <MaterialName name={s.name} />
               </button>
             ))
           )}

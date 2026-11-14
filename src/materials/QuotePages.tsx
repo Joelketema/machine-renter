@@ -39,7 +39,7 @@ import {
   money,
   qtyText,
   serverMessage,
-  usePlaceText,
+  usePlaceText, MaterialName
 } from "./ui";
 
 const PAGE_SIZE = 20;
@@ -141,7 +141,7 @@ export const QuotationRequestsPage: React.FC = () => {
                 >
                   <span className="font-bold text-foreground">#{qr.id}</span>
                   <span className="min-w-0">
-                    <span className="block font-semibold text-foreground truncate">{qr.request?.subCategory?.name || "—"}</span>
+                    <span className="block font-semibold text-foreground truncate"><MaterialName name={qr.request?.subCategory?.name} fallback="—" /></span>
                     <span className="block text-[11px] text-muted-foreground truncate">
                       {[qr.request?.brand?.name, qr.request?.id ? `${m.common.request} #${qr.request.id}` : ""].filter(Boolean).join(" · ")}
                     </span>
@@ -277,7 +277,7 @@ const CreateQuoteModal: React.FC<{ qr: MQuoteRequest; onClose: () => void; onCre
       }
     >
       <p className="text-muted-foreground">
-        {r.subCategory?.name || c.material}
+        <MaterialName name={r.subCategory?.name} fallback={c.material} />
         {qty ? ` · ${qtyText(r)}` : ""}
       </p>
       <label className="space-y-1 block">
@@ -340,7 +340,7 @@ export const MaterialQuotationsPage: React.FC = () => {
                 >
                   <span className="font-bold text-foreground">#{q.id}</span>
                   <span className="min-w-0">
-                    <span className="block font-semibold text-foreground truncate">{q.request?.subCategory?.name || "—"}</span>
+                    <span className="block font-semibold text-foreground truncate"><MaterialName name={q.request?.subCategory?.name} fallback="—" /></span>
                     <span className="block text-[11px] text-muted-foreground truncate">
                       {[qtyText(q.request), q.request?.id ? `${m.common.request} #${q.request.id}` : ""].filter(Boolean).join(" · ")}
                     </span>

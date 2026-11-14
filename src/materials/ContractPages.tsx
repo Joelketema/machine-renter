@@ -22,7 +22,7 @@ import {
   enumText,
   money,
   qtyText,
-  serverMessage,
+  serverMessage, MaterialName
 } from "./ui";
 
 const PAGE_SIZE = 20;
@@ -91,7 +91,7 @@ export const MaterialContractsPage: React.FC = () => {
                   >
                     <span className="font-bold text-foreground">#{k.id}</span>
                     <span className="min-w-0">
-                      <span className="block font-semibold text-foreground truncate">{r?.subCategory?.name || "—"}</span>
+                      <span className="block font-semibold text-foreground truncate"><MaterialName name={r?.subCategory?.name} fallback="—" /></span>
                       <span className="block text-[11px] text-muted-foreground truncate">
                         {[qtyText(r), r?.id ? `${m.common.request} #${r.id}` : ""].filter(Boolean).join(" · ")}
                       </span>
