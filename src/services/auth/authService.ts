@@ -2,6 +2,29 @@ import { apiClient } from "../api/apiClient";
 import { LoginPayload, OtpPayload } from "@/types";
 import { RenterRegisterPayload } from "@/types/account";
 
+/** Thrown by login when the API answers 219 (user is not registered in this portal). */
+export class NotRegisteredError extends Error {
+  username: string;
+  constructor(username: string) {
+    super("NOT_REGISTERED");
+    this.name = "NotRegisteredError";
+    this.username = username;
+  }
+}
+
+export function isNotRegistered(status?: number, data?: any): boolean {
+  if (status === 219) return true;
+  let parsed = data;
+  if (typeof data === "string") {
+    try {
+      parsed = JSON.parse(data);
+    } catch {
+      return false;
+    }
+  }
+  return !!parsed && typeof parsed === "object" && (parsed.code == 219 || parsed.status == 219);
+}
+
 export const authService = {
   // 1. Renter Login Step 1: POST public/accounts/login/login1/{username}
   login: async (payload: LoginPayload) => {
@@ -13,6 +36,10 @@ export const authService = {
         password: payload.password || "",
       },
     });
+    // 219 = no account for this username in this portal: send the user to registration
+    if (isNotRegistered(response.status, response.data)) {
+      throw new NotRegisteredError(payload.username.trim());
+    }
     return response.data;
   },
 

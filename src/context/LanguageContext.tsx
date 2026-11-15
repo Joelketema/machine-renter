@@ -452,6 +452,7 @@ const translations = {
         registerLink: "Register here",
         otpSentToast: "Security code sent. Please enter the OTP to continue.",
         noTokenError: "No authorization token received from the server.",
+        notRegisteredToast: "This username is not registered yet. Please create an account.",
         invalidUsernameError: "Invalid. Please try again.",
         showcase: {
           headline: "Find the Right Machine for Every Project",
@@ -1082,6 +1083,7 @@ const translations = {
         registerLink: "እዚህ ይመዝገቡ",
         otpSentToast: "የማረጋገጫ ኮድ ተልኳል። እባክዎ ለመቀጠል የደረሰዎትን OTP ያስገቡ።",
         noTokenError: "ከሰርቨር ምንም የማረጋገጫ ቶክን አልተገኘም።",
+        notRegisteredToast: "ይህ የተጠቃሚ ስም ገና አልተመዘገበም። እባክዎ ይመዝገቡ።",
         invalidUsernameError: "የተጠቃሚ ስልክ ወይም ኢሜል ትክክል አይደለም። እባክዎ እንደገና ይሞክሩ።",
         showcase: {
           headline: "ለእያንዳንዱ ፕሮጀክት ትክክለኛውን ማሽን ያግኙ",

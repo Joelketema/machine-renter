@@ -57,7 +57,7 @@ export const RegisterPage: React.FC = () => {
   } = useForm<RenterRegisterFormData>({
     resolver: zodResolver(renterRegisterSchema),
     defaultValues: {
-      username: "",
+      username: searchParams.get("username") || "",
       mobile: "",
       businessName: "",
       email: "",

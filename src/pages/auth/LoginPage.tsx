@@ -10,6 +10,7 @@ import { useLoginMutation } from "@/services/api/mutations/useAuthMutations";
 import { User, ArrowRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { extractErrorMessage } from "@/utils/errors";
+import { NotRegisteredError, isNotRegistered } from "@/services/auth/authService";
 
 export const LoginPage: React.FC = () => {
   const { setPreAuth } = useAuth();
@@ -63,6 +64,11 @@ export const LoginPage: React.FC = () => {
         toast.error(errorMsg);
       }
     } catch (err: any) {
+      if (err instanceof NotRegisteredError || isNotRegistered(err?.response?.status, err?.response?.data)) {
+        toast.info(t.auth.login.notRegisteredToast);
+        navigate(`/register?username=${encodeURIComponent(data.username.trim())}`);
+        return;
+      }
       console.error("Login mutation error:", err);
       const msg = extractErrorMessage(err, t.auth.login.invalidUsernameError);
       toast.error(msg);
