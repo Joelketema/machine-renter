@@ -28,6 +28,31 @@ export const PAYMENT_TERMS = [
   "MILESTONE_BASED",
 ] as const;
 
+// RentalRequestEntityPropertiesEnum: properties accepted by POST rent/request/item/update
+export const RENT_REQUEST_ITEM_PROPERTIES = [
+  "subClassification",
+  "machineModel",
+  "quantity",
+  "durationType",
+  "durationValue",
+  "durationUnit",
+  "startDate",
+  "endDate",
+  "flexibleEndDate",
+  "billingUnit",
+  "shiftType",
+  "workingHoursPerDay",
+  "estimatedUsageHours",
+  "expectedTripsPerDay",
+  "expectedStartDate",
+  "expectedEndDate",
+  "remarks",
+] as const;
+export type RentRequestItemProperty = (typeof RENT_REQUEST_ITEM_PROPERTIES)[number];
+
+export const DURATION_TYPES = ["FIXED", "OPEN_ENDED", "FRAME_AGREEMENT", "LONG_TERM_LEASE"] as const;
+export const DURATION_UNITS = ["HOUR", "DAY", "WEEK", "MONTH", "YEAR"] as const;
+
 export type BillingUnit = (typeof BILLING_UNITS)[number];
 export type ShiftType = (typeof SHIFT_TYPES)[number];
 export type PaymentTerm = (typeof PAYMENT_TERMS)[number];
@@ -149,6 +174,8 @@ export interface RentRequestItem {
   billingUnit?: string | null;
   shiftType?: string | null;
   workingHoursPerDay?: number | null;
+  estimatedUsageHours?: number | null;
+  expectedTripsPerDay?: number | null;
   expectedStartDate?: string | null;
   expectedEndDate?: string | null;
   remarks?: string | null;

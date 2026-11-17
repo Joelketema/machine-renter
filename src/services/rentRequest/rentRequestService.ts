@@ -1,5 +1,5 @@
 import { apiClient } from "../api/apiClient";
-import { RentalRequestCreatePayload, RentalRequestItemPayload, RentRequest, RequestUpdateProperty } from "@/types/rentRequest";
+import { RentalRequestCreatePayload, RentalRequestItemPayload, RentRequest, RentRequestItemProperty, RequestUpdateProperty } from "@/types/rentRequest";
 
 const pageRequest = {
   pageNumber: 0,
@@ -71,6 +71,15 @@ export const rentRequestService = {
   removeItem: async (itemId: number): Promise<RentRequest> => {
     const response = await apiClient<null, RentRequest>(
       { method: "DELETE", url: `rent/request/item/remove/${itemId}` },
+      true
+    );
+    return response.data;
+  },
+
+  // POST rent/request/item/update { requestItemId, property, newValue }
+  updateItem: async (requestItemId: number, property: RentRequestItemProperty, newValue: string): Promise<RentRequest> => {
+    const response = await apiClient<{ requestItemId: number; property: string; newValue: string }, RentRequest>(
+      { method: "POST", url: "rent/request/item/update", data: { requestItemId, property, newValue } },
       true
     );
     return response.data;

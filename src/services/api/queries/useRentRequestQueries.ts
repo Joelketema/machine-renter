@@ -8,6 +8,7 @@ import {
   RentalRequestCreatePayload,
   RentalRequestItemPayload,
   RentRequest,
+  RentRequestItemProperty,
   Contract,
   Quotation,
   RequestUpdateProperty,
@@ -171,6 +172,15 @@ export const useUpdateItemQuantity = () => {
   return useMutation({
     mutationFn: ({ itemId, quantity }: { itemId: number; quantity: number }) =>
       rentRequestService.updateItemQuantity(itemId, quantity),
+    onSuccess: (data) => refresh(data),
+  });
+};
+
+export const useUpdateRequestItem = () => {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: ({ itemId, property, newValue }: { itemId: number; property: RentRequestItemProperty; newValue: string }) =>
+      rentRequestService.updateItem(itemId, property, newValue),
     onSuccess: (data) => refresh(data),
   });
 };

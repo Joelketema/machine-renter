@@ -9,6 +9,7 @@ import { RequestStatusBadge } from "@/components/requests/StatusBadge";
 import { AddItemModal } from "@/components/requests/AddItemModal";
 import { RequestQuotes } from "@/components/requests/RequestQuotes";
 import { EditRequestModal } from "@/components/requests/EditRequestModal";
+import { EditItemModal } from "@/components/requests/EditItemModal";
 import { fieldClass } from "@/components/register/RequestItemFields";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -71,6 +72,8 @@ export const RequestDetailPage: React.FC = () => {
   const [cancelReason, setCancelReason] = useState("");
   const [cancelError, setCancelError] = useState(false);
   const [removing, setRemoving] = useState<RentRequestItem | null>(null);
+  // Track by id so the modal shows the refreshed item after each save.
+  const [editingItemId, setEditingItemId] = useState<number | null>(null);
   const [quantities, setQuantities] = useState<Record<number, string>>({});
 
   if (isLoading) return <LoadingSpinner message={r.loading} />;
@@ -292,6 +295,14 @@ export const RequestDetailPage: React.FC = () => {
                         </button>
                       )}
                       <button
+                        onClick={() => setEditingItemId(item.id)}
+                        className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
+                        aria-label={d.itemEdit.edit}
+                        title={d.itemEdit.edit}
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button
                         onClick={() => (items.length > 1 ? setRemoving(item) : toast.error(d.lastItem))}
                         className="p-1.5 rounded-lg text-destructive hover:bg-destructive/10"
                         aria-label={d.remove}
@@ -377,6 +388,11 @@ export const RequestDetailPage: React.FC = () => {
         cancelText={t.projects.cancel}
         variant="danger"
         isLoading={removeMutation.isPending}
+      />
+
+      <EditItemModal
+        item={editable ? items.find((i) => i.id === editingItemId) || null : null}
+        onClose={() => setEditingItemId(null)}
       />
 
       {isCancelOpen && (
