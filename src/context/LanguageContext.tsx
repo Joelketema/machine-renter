@@ -52,6 +52,7 @@ const translations = {
       agentReply: "Thank you! We've received your request. Our support team will review it and get back to you shortly.",
       openFullModal: "Open full support form",
       telegram: "Chat with us on Telegram",
+      telegramButton: "Chat us with Telegram",
       orSendMessage: "Or send us a message here",
     },
     nav: {
@@ -729,6 +730,7 @@ const translations = {
       agentReply: "እናመሰግናለን! መልዕክትዎ ደርሶናል። የድጋፍ ቡድናችን ተመልክቶ በቅርቡ ምላሽ ይሰጥዎታል።",
       openFullModal: "ሙሉውን የድጋፍ ቅጽ ክፈት",
       telegram: "በቴሌግራም ያግኙን",
+      telegramButton: "በቴሌግራም ያናግሩን",
       orSendMessage: "ወይም እዚህ መልዕክት ይላኩልን",
     },
     nav: {

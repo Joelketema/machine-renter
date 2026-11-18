@@ -4,8 +4,11 @@ import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { MobileNav } from "./MobileNav";
+import { TelegramFab } from "@/components/support/TelegramLink";
+import { useLanguage } from "@/context/LanguageContext";
 
 export const AdminLayout: React.FC = () => {
+  const { t } = useLanguage();
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   return (
@@ -36,6 +39,9 @@ export const AdminLayout: React.FC = () => {
 
       {/* Mobile Bottom Navigation */}
       <MobileNav />
+
+      {/* Chat on Telegram, on every page */}
+      <TelegramFab label={t.support.telegramButton} />
     </div>
   );
 };
