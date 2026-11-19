@@ -19,6 +19,7 @@ import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { SupportBubble } from "@/components/support/SupportBubble";
 import { BenefitsModal } from "@/components/dashboard/BenefitsModal";
 import { RenterAlerts } from "@/components/dashboard/RenterAlerts";
+import { AiRequestAssistant } from "@/components/dashboard/AiRequestAssistant";
 import { useQueryClient } from "@tanstack/react-query";
 import { RENTER_KEYS } from "@/services/api/queries/useRentRequestQueries";
 import { useMyRentRequests } from "@/services/api/queries/useRentRequestQueries";
@@ -200,6 +201,9 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       <RenterAlerts />
+
+      {/* Describe the need in words; AI drafts the rental request */}
+      <AiRequestAssistant />
 
       {/* First-time renter callout (no requests yet) */}
       {!isLoadingRequests && requests.length === 0 && (

@@ -39,6 +39,20 @@ export const rentRequestService = {
     return response.data;
   },
 
+  // POST rent/request/ai/create  prompt=<text> (form) -> RentalRequestCreateModel drafted by AI (nothing is saved)
+  aiDraft: async (prompt: string): Promise<RentalRequestCreatePayload> => {
+    const response = await apiClient<string, RentalRequestCreatePayload>(
+      {
+        method: "POST",
+        url: "rent/request/ai/create",
+        data: new URLSearchParams({ prompt }).toString(),
+        headers: formHeaders,
+      },
+      true
+    );
+    return response.data;
+  },
+
   // POST rent/request/create (the renter comes from the token)
   create: async (payload: RentalRequestCreatePayload): Promise<RentRequest> => {
     const response = await apiClient<RentalRequestCreatePayload, RentRequest>(
