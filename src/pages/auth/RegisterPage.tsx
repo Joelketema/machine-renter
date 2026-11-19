@@ -41,7 +41,6 @@ export const RegisterPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const presetType = searchParams.get("subClassificationId") || "";
   const presetModel = searchParams.get("machineModelId") || "";
-  const startWithRequest = Boolean(presetType) || searchParams.get("request") === "1";
 
   const errorText = (key?: string) =>
     key ? (r.errors as Record<string, string>)[key] || key : undefined;
@@ -64,7 +63,8 @@ export const RegisterPage: React.FC = () => {
       region: "Addis_Ababa",
       city: "",
       address: "",
-      includeRequest: startWithRequest,
+      // Unticked by default; a machine preset from the link fills the form once it is ticked.
+      includeRequest: false,
       projectName: "",
       projectDescription: "",
       projectRegion: "Addis_Ababa",
@@ -78,7 +78,7 @@ export const RegisterPage: React.FC = () => {
       operatorResidentProvided: false,
       fuelProvided: false,
       transportationRequired: false,
-      items: startWithRequest ? [emptyItem(presetType, presetModel)] : [],
+      items: [],
     },
   });
 
@@ -121,7 +121,7 @@ export const RegisterPage: React.FC = () => {
 
   const toggleRequest = (on: boolean) => {
     setValue("includeRequest", on);
-    replace(on ? [emptyItem()] : []);
+    replace(on ? [emptyItem(presetType, presetModel)] : []);
   };
 
   const onSubmit: SubmitHandler<RenterRegisterFormData> = async (d) => {
