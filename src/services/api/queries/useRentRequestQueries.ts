@@ -142,12 +142,6 @@ export const useCreateRentRequest = () => {
   });
 };
 
-// AI draft of a rental request; nothing is created until useCreateRentRequest is called with it.
-export const useAiDraftRentRequest = () =>
-  useMutation({
-    mutationFn: (prompt: string) => rentRequestService.aiDraft(prompt),
-  });
-
 export const useCancelRentRequest = () => {
   const refresh = useRefresh();
   return useMutation({
