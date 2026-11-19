@@ -32,14 +32,15 @@ export const TelegramLink: React.FC<{ label: string; className?: string }> = ({ 
  * Floating "Chat us with Telegram" button on every portal page.
  * Desktop: bottom right. Phones: bottom left, above the bottom menu (the support bubble is on the right).
  */
-export const TelegramFab: React.FC<{ label: string }> = ({ label }) => (
+// "auth" pages have no bottom menu or support bubble, so the button sits bottom right on every screen.
+export const TelegramFab: React.FC<{ label: string; placement?: "app" | "auth" }> = ({ label, placement = "app" }) => (
   <a
     href={TELEGRAM_URL}
     target="_blank"
     rel="noopener noreferrer"
     aria-label={label}
     title={`${label} (@${TELEGRAM_USERNAME})`}
-    className="fixed z-40 bottom-20 left-4 md:left-auto md:bottom-6 md:right-6 inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full bg-[#229ED9] text-white text-xs font-bold shadow-lg shadow-sky-900/20 hover:bg-[#1c8cc2] transition-colors"
+    className={`fixed z-40 ${placement === "auth" ? "bottom-4 right-4 sm:bottom-6 sm:right-6" : "bottom-20 left-4 md:left-auto md:bottom-6 md:right-6"} inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full bg-[#229ED9] text-white text-xs font-bold shadow-lg shadow-sky-900/20 hover:bg-[#1c8cc2] transition-colors`}
   >
     <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
       <TelegramIcon className="w-[18px] h-[18px]" />

@@ -2,6 +2,7 @@ import React from "react";
 import { PortalBackdrop } from "./PortalBackdrop";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useLanguage } from "@/context/LanguageContext";
+import { TelegramFab } from "@/components/support/TelegramLink";
 import { Shield, Globe, ArrowLeft } from "lucide-react";
 
 // Public landing site the portals link back to.
@@ -152,6 +153,9 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
           <span>{t.auth.footerNote}</span>
         </div>
       </div>
+
+      {/* Chat on Telegram, also before signing in */}
+      <TelegramFab label={t.support.telegramButton} placement="auth" />
     </div>
   );
 };
