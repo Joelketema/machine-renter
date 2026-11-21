@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { SupportBubble } from "@/components/support/SupportBubble";
+import { PublicNotices } from "@/components/dashboard/PublicNotices";
 import { BenefitsModal } from "@/components/dashboard/BenefitsModal";
 import { RenterAlerts } from "@/components/dashboard/RenterAlerts";
 import { useQueryClient } from "@tanstack/react-query";
@@ -115,6 +116,9 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      {/* Announcements from the admin, first thing after login */}
+      <PublicNotices audience="RENTER" />
+
       {/* Welcome Banner */}
       <div className="rounded-xl border border-border bg-card p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
