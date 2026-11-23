@@ -1,5 +1,24 @@
 import { z } from "zod";
 
+/**
+ * Username for registration: letters and numbers only (no spaces, "/", "-" or other symbols),
+ * 3 to 40 characters, or any valid email address.
+ * Messages are keys: usernameMin, usernameMax, usernameFormat.
+ */
+const USERNAME_MAX = 40;
+export const usernameField = z
+  .string()
+  .trim()
+  .superRefine((v, ctx) => {
+    if (v.includes("@")) {
+      if (!z.string().email().safeParse(v).success) ctx.addIssue({ code: "custom", message: "usernameFormat" });
+      return;
+    }
+    if (v.length < 3) ctx.addIssue({ code: "custom", message: "usernameMin" });
+    else if (v.length > USERNAME_MAX) ctx.addIssue({ code: "custom", message: "usernameMax" });
+    else if (!/^[A-Za-z0-9]+$/.test(v)) ctx.addIssue({ code: "custom", message: "usernameFormat" });
+  });
+
 export const loginSchema = z.object({
   username: z
     .string()
@@ -123,7 +142,7 @@ export const registerRequestItemSchema = z
 
 export const renterRegisterSchema = z
   .object({
-    username: z.string().trim().min(3, "usernameMin"),
+    username: usernameField,
     mobile: z.string().trim().regex(/^\d{9,15}$/, "mobileInvalid"),
     businessName: z.string().trim().min(2, "businessNameRequired"),
     email: z.union([z.literal(""), z.string().trim().email("emailInvalid")]),
