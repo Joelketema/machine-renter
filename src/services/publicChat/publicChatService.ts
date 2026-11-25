@@ -124,3 +124,5 @@ export const publicChatService = {
 
 export const isMineChat = (chat: PublicChat, myIds: Set<number>) => !!(chat.mine || chat.isMine || myIds.has(chat.id));
 export const referenceIdOf = (chat: PublicChat) => chat.reference?.id ?? chat.referenceId ?? null;
+/** A reply: the message carries a reference object or a reference id. */
+export const isReplyChat = (chat: PublicChat) => !!chat.reference || chat.referenceId != null;

@@ -13,6 +13,7 @@ import {
   type ChatScope,
   type PublicChat,
   isMineChat,
+  isReplyChat,
   publicChatService,
   referenceIdOf,
 } from "@/services/publicChat/publicChatService";
@@ -382,11 +383,11 @@ const ReferenceQuote: React.FC<{ tx: Text; chat: PublicChat }> = ({ tx, chat }) 
     staleTime: 5 * 60 * 1000,
     retry: 1,
   });
-  if (refId == null) return null;
+  if (!isReplyChat(chat)) return null;
   const ref = data || embedded;
   const text = (ref?.message || "").trim();
   const long = text.length > REF_PREVIEW;
-  const showFull = expanded && !!data;
+  const showFull = expanded && (!!data || refId == null);
   const name = ref?.sender?.trim();
 
   return (
@@ -573,9 +574,10 @@ const ChatItem: React.FC<{
         ) : (
           <p
             className={`mt-1 text-[13px] leading-snug whitespace-pre-line break-words rounded-2xl rounded-tl-sm px-3 py-2 ${
-              referenceIdOf(chat) != null ? "text-sky-800 dark:text-sky-200" : "text-foreground"
-            } ${
-              mine ? "bg-emerald-500/10" : "bg-muted"
+              isReplyChat(chat)
+                ? // replies: own text and background colour
+                  "text-sky-900 dark:text-sky-100 bg-sky-100/80 dark:bg-sky-900/40 border border-sky-200 dark:border-sky-800"
+                : `text-foreground ${mine ? "bg-emerald-500/10" : "bg-muted"}`
             }`}
           >
             {chat.message}
