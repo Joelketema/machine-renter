@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ChevronDown, CornerDownRight, Flag, Loader2, MessagesSquare, Pencil, Reply, Search, Send, X } from "lucide-react";
+import { ChevronDown, CornerDownRight, Flag, Loader2, MessagesSquare, Pencil, Reply, Search, Send, Volume2, VolumeX, X } from "lucide-react";
+import { isChatSoundOn, playChatPing, setChatSoundOn } from "@/services/publicChat/chatSound";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   CHAT_MAX_LENGTH,
@@ -39,6 +40,10 @@ const TEXT = {
     replyTo: "Reply to {name}",
     replyingTo: "Replying to {name}",
     refMissing: "The original message is not available.",
+    showOriginal: "Show the full message",
+    showLess: "Show less",
+    soundOn: "Turn on the message sound",
+    soundOff: "Mute the message sound",
     scopeLabel: "Topic",
     scopeRequired: "Choose a topic first.",
     scopes: { sale: "For sale", rent: "For rent", info: "Info", discussion: "Discussion", other: "Other" } as Record<string, string>,
@@ -92,6 +97,10 @@ const TEXT = {
     replyTo: "ለ{name} የተሰጠ መልስ",
     replyingTo: "ለ{name} መልስ እየጻፉ ነው",
     refMissing: "ዋናው መልዕክት አይገኝም።",
+    showOriginal: "ሙሉውን መልዕክት አሳይ",
+    showLess: "አሳንስ",
+    soundOn: "የመልዕክት ድምፅ አብራ",
+    soundOff: "የመልዕክት ድምፅ አጥፋ",
     scopeLabel: "ርዕስ",
     scopeRequired: "መጀመሪያ ርዕስ ይምረጡ።",
     scopes: { sale: "ለሽያጭ", rent: "ለኪራይ", info: "መረጃ", discussion: "ውይይት", other: "ሌላ" } as Record<string, string>,
@@ -355,30 +364,65 @@ const ScopePicker: React.FC<{ tx: Text; value: ChatScope | ""; onChange: (s: Cha
   </div>
 );
 
+/** How much of the parent message a reply shows before "...". */
+const REF_PREVIEW = 50;
+
+/**
+ * The parent message of a reply, in italics, cut to 50 characters. "..." loads the full parent
+ * (chat/public/reference/{referenceId}). The parent is loaded at once only when the message doesn't carry it.
+ */
 const ReferenceQuote: React.FC<{ tx: Text; chat: PublicChat }> = ({ tx, chat }) => {
   const refId = referenceIdOf(chat);
-  const { data, isLoading, isError } = useQuery({
+  const [expanded, setExpanded] = useState(false);
+  const embedded = chat.reference?.message ? chat.reference : null;
+  const { data, isFetching, isError } = useQuery({
     queryKey: ["publicChat", "reference", refId],
     queryFn: () => publicChatService.reference(refId!),
-    enabled: refId != null,
+    enabled: refId != null && (expanded || !embedded),
     staleTime: 5 * 60 * 1000,
     retry: 1,
   });
   if (refId == null) return null;
-  const ref = data || chat.reference || null;
+  const ref = data || embedded;
+  const text = (ref?.message || "").trim();
+  const long = text.length > REF_PREVIEW;
+  const showFull = expanded && !!data;
+  const name = ref?.sender?.trim();
+
   return (
-    <p className="mt-0.5 flex items-start gap-1 text-[11px] text-muted-foreground">
+    <div className="mt-1 flex items-start gap-1.5 border-l-2 border-muted-foreground/30 pl-2 text-[11px] text-muted-foreground">
       <CornerDownRight className="w-3 h-3 mt-0.5 shrink-0" />
-      {ref?.message ? (
-        <span className="line-clamp-2">
-          <span className="font-semibold">{tx.replyTo.replace("{name}", ref.sender?.trim() || tx.guest)}:</span> {ref.message}
-        </span>
-      ) : isLoading ? (
-        <Loader2 className="w-3 h-3 animate-spin" />
-      ) : isError || !ref ? (
-        <span className="italic">{tx.refMissing}</span>
-      ) : null}
-    </p>
+      <p className="min-w-0 break-words">
+        {name && <span className="font-semibold">{name}: </span>}
+        {text ? (
+          <span className={`italic ${showFull ? "whitespace-pre-line" : ""}`}>
+            {showFull || !long ? text : text.slice(0, REF_PREVIEW).trimEnd()}
+          </span>
+        ) : isFetching ? (
+          <Loader2 className="inline w-3 h-3 animate-spin" />
+        ) : (
+          <span className="italic">{tx.refMissing}</span>
+        )}
+        {text && long && !showFull && (
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            disabled={expanded && isFetching}
+            title={tx.showOriginal}
+            aria-label={tx.showOriginal}
+            className="ml-0.5 px-1 rounded font-bold not-italic hover:bg-muted hover:text-primary"
+          >
+            {expanded && isFetching ? <Loader2 className="inline w-3 h-3 animate-spin" /> : "..."}
+          </button>
+        )}
+        {showFull && long && (
+          <button type="button" onClick={() => setExpanded(false)} className="ml-1 text-[10px] font-semibold not-italic text-primary hover:underline">
+            {tx.showLess}
+          </button>
+        )}
+        {expanded && isError && !data && <span className="ml-1 italic">({tx.refMissing})</span>}
+      </p>
+    </div>
   );
 };
 
@@ -528,7 +572,9 @@ const ChatItem: React.FC<{
           </div>
         ) : (
           <p
-            className={`mt-1 text-[13px] leading-snug text-foreground whitespace-pre-line break-words rounded-2xl rounded-tl-sm px-3 py-2 ${
+            className={`mt-1 text-[13px] leading-snug whitespace-pre-line break-words rounded-2xl rounded-tl-sm px-3 py-2 ${
+              referenceIdOf(chat) != null ? "text-sky-800 dark:text-sky-200" : "text-foreground"
+            } ${
               mine ? "bg-emerald-500/10" : "bg-muted"
             }`}
           >
@@ -576,7 +622,8 @@ const Composer: React.FC<{
   replyTo: PublicChat | null;
   onCancelReply: () => void;
   onPosted: (c: PublicChat) => void;
-}> = ({ tx, replyTo, onCancelReply, onPosted }) => {
+  onPosting: (text: string) => void;
+}> = ({ tx, replyTo, onCancelReply, onPosted, onPosting }) => {
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ChatScope | "">("");
   const [machine, setMachine] = useState<MachinePick>({});
@@ -608,6 +655,7 @@ const Composer: React.FC<{
     if (!scope) return toast.error(tx.scopeRequired);
     if (!message.trim()) return toast.error(tx.messageRequired);
     if (message.trim().length > CHAT_MAX_LENGTH) return toast.error(tx.tooLong);
+    onPosting(message.trim());
     post.mutate();
   };
 
@@ -681,6 +729,17 @@ export const LivePublicChat: React.FC = () => {
   const [unread, setUnread] = useState(0);
   const [preview, setPreview] = useState<PublicChat | null>(null);
   const [, setTick] = useState(0);
+  const [soundOn, setSoundOn] = useState(isChatSoundOn);
+  const soundOnRef = useRef(soundOn);
+  soundOnRef.current = soundOn;
+  /** The message this account is posting right now (to keep its own post silent). */
+  const postingRef = useRef<{ text: string; at: number } | null>(null);
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setChatSoundOn(next);
+    if (next) playChatPing();
+  };
   const openRef = useRef(open);
   openRef.current = open;
   const myIdsRef = useRef(myIds);
@@ -716,7 +775,12 @@ export const LivePublicChat: React.FC = () => {
       [upsert, markMine]
     ),
     useCallback((chat: PublicChat) => {
-      if (openRef.current || isMineChat(chat, myIdsRef.current)) return;
+      if (isMineChat(chat, myIdsRef.current)) return;
+      // Our own post can come back over the socket before the create call answers.
+      const own = postingRef.current;
+      if (own && Date.now() - own.at < 10000 && own.text === (chat.message || "").trim()) return;
+      if (soundOnRef.current) playChatPing();
+      if (openRef.current) return;
       setUnread((n) => n + 1);
       setPreview(chat);
     }, [])
@@ -784,6 +848,16 @@ export const LivePublicChat: React.FC = () => {
               {statusText}
             </p>
           </div>
+          <button
+            type="button"
+            onClick={toggleSound}
+            className="p-1.5 rounded-lg hover:bg-white/15"
+            aria-label={soundOn ? tx.soundOff : tx.soundOn}
+            title={soundOn ? tx.soundOff : tx.soundOn}
+            aria-pressed={soundOn}
+          >
+            {soundOn ? <Volume2 className="w-[18px] h-[18px]" /> : <VolumeX className="w-[18px] h-[18px] opacity-80" />}
+          </button>
           <button type="button" onClick={() => setOpen(false)} className="p-1.5 rounded-lg hover:bg-white/15" aria-label={tx.close} title={tx.close}>
             <ChevronDown className="w-5 h-5" />
           </button>
@@ -826,6 +900,7 @@ export const LivePublicChat: React.FC = () => {
           tx={tx}
           replyTo={replyTo}
           onCancelReply={() => setReplyTo(null)}
+          onPosting={(text) => (postingRef.current = { text, at: Date.now() })}
           onPosted={(c) => {
             markMine([c.id]);
             upsert([c]);
