@@ -13,4 +13,8 @@ export default defineConfig({
   server: {
     port: 5175,
   },
+  // sockjs-client reads Node's "global"; the dev server pre-bundles it as-is, so map it to globalThis.
+  optimizeDeps: {
+    esbuildOptions: { define: { global: "globalThis" } },
+  },
 });
