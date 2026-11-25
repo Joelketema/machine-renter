@@ -108,3 +108,43 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.45);
 }
+
+/* ---- Public live chat ---- */
+@keyframes live-chat-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+.live-chat-blink { animation: live-chat-blink 1.2s ease-in-out infinite; }
+
+/* Small hop every few seconds so the closed pill catches the eye */
+@keyframes live-chat-nudge {
+    0%, 82%, 100% { transform: translateY(0) rotate(0); }
+    86% { transform: translateY(-5px) rotate(-2deg); }
+    90% { transform: translateY(0) rotate(2deg); }
+    94% { transform: translateY(-2px) rotate(0); }
+}
+.live-chat-nudge { animation: live-chat-nudge 4s ease-in-out infinite; }
+
+/* Soft green ring spreading out */
+@keyframes live-chat-glow {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+    70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.live-chat-glow { animation: live-chat-glow 2s ease-out infinite; }
+
+@keyframes live-chat-pop {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.live-chat-pop { animation: live-chat-pop 0.22s ease-out both; transform-origin: bottom left; }
+
+@keyframes live-chat-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.live-chat-in { animation: live-chat-in 0.25s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .live-chat-blink, .live-chat-nudge, .live-chat-glow, .live-chat-pop, .live-chat-in { animation: none; }
+}

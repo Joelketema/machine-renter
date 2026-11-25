@@ -5,6 +5,7 @@ import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { MobileNav } from "./MobileNav";
 import { TelegramFab } from "@/components/support/TelegramLink";
+import { LivePublicChat } from "@/components/publicChat/LivePublicChat";
 import { useLanguage } from "@/context/LanguageContext";
 
 export const AdminLayout: React.FC = () => {
@@ -42,6 +43,9 @@ export const AdminLayout: React.FC = () => {
 
       {/* Chat on Telegram, on every page */}
       <TelegramFab label={t.support.telegramButton} />
+
+      {/* Public live chat (above the Telegram button) */}
+      <LivePublicChat />
     </div>
   );
 };
