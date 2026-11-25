@@ -626,6 +626,10 @@ const Composer: React.FC<{
 }> = ({ tx, replyTo, onCancelReply, onPosted, onPosting }) => {
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ChatScope | "">("");
+  // A reply takes the parent message's topic (it can still be changed).
+  useEffect(() => {
+    if (replyTo?.scope && (CHAT_SCOPES as readonly string[]).includes(replyTo.scope)) setScope(replyTo.scope);
+  }, [replyTo?.id, replyTo?.scope]);
   const [machine, setMachine] = useState<MachinePick>({});
   const [tried, setTried] = useState(false);
 
