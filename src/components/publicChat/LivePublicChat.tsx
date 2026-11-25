@@ -43,6 +43,8 @@ const TEXT = {
     refMissing: "The original message is not available.",
     showOriginal: "Show the full message",
     showLess: "Show less",
+    loadEarlier: "Load earlier messages",
+    earlier: "Earlier messages",
     soundOn: "Turn on the message sound",
     soundOff: "Mute the message sound",
     scopeLabel: "Topic",
@@ -100,6 +102,8 @@ const TEXT = {
     refMissing: "ዋናው መልዕክት አይገኝም።",
     showOriginal: "ሙሉውን መልዕክት አሳይ",
     showLess: "አሳንስ",
+    loadEarlier: "የቀደሙ መልዕክቶችን ጫን",
+    earlier: "የቀደሙ መልዕክቶች",
     soundOn: "የመልዕክት ድምፅ አብራ",
     soundOff: "የመልዕክት ድምፅ አጥፋ",
     scopeLabel: "ርዕስ",
@@ -772,6 +776,36 @@ export const LivePublicChat: React.FC = () => {
     markMine(mineQuery.data.map((c) => c.id));
   }, [mineQuery.data, upsert, markMine]);
 
+  // Earlier messages (latest page first, more on request). A copy already in the list (live, maybe edited) wins.
+  const [historyIds, setHistoryIds] = useState<Set<number>>(() => new Set());
+  const [history, setHistory] = useState({ next: 0, hasMore: false, loading: false });
+  const loadHistory = useCallback(
+    async (pageNumber: number) => {
+      setHistory((h) => ({ ...h, loading: true }));
+      try {
+        const page = await publicChatService.search(pageNumber);
+        setById((prev) => {
+          const next = new Map(prev);
+          for (const c of page.items) if (!next.has(c.id)) next.set(c.id, c);
+          return next;
+        });
+        setHistoryIds((prev) => new Set([...prev, ...page.items.map((c) => c.id)]));
+        markMine(page.items.filter((c) => c.mine || c.isMine).map((c) => c.id));
+        setHistory({ next: pageNumber + 1, hasMore: page.hasMore, loading: false });
+      } catch {
+        setHistory((h) => ({ ...h, loading: false })); // live messages still work
+      }
+    },
+    [markMine]
+  );
+  useEffect(() => {
+    loadHistory(0);
+  }, [loadHistory]);
+  // This account's own stored messages are earlier messages too (not live).
+  useEffect(() => {
+    if (mineQuery.data?.length) setHistoryIds((prev) => new Set([...prev, ...mineQuery.data!.map((c) => c.id)]));
+  }, [mineQuery.data]);
+
   const connection = usePublicChatStream(
     useCallback(
       (chats: PublicChat[]) => {
@@ -792,7 +826,7 @@ export const LivePublicChat: React.FC = () => {
     }, [])
   );
   const live = connection === "live";
-  const messages = useMemo(() => [...byId.values()].sort(byNewestLast).slice(-150), [byId]);
+  const messages = useMemo(() => [...byId.values()].sort(byNewestLast).slice(-500), [byId]);
 
   useEffect(() => {
     if (!preview) return;
@@ -879,9 +913,34 @@ export const LivePublicChat: React.FC = () => {
           </div>
         ) : (
           <ul ref={listRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-3.5 overscroll-contain" aria-live="polite">
-            {messages.map((m) => (
+            {history.hasMore && (
+              <li className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => !history.loading && loadHistory(history.next)}
+                  disabled={history.loading}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border text-[11px] font-semibold text-muted-foreground hover:bg-muted disabled:opacity-50"
+                >
+                  {history.loading && <Loader2 className="w-3 h-3 animate-spin" />}
+                  {tx.loadEarlier}
+                </button>
+              </li>
+            )}
+            {historyIds.size > 0 && (
+              <li className="text-center text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{tx.earlier}</li>
+            )}
+            {messages.map((m, i) => (
+              <React.Fragment key={m.id}>
+              {/* Where the earlier messages end and live ones begin */}
+              {historyIds.size > 0 && !historyIds.has(m.id) && i > 0 && historyIds.has(messages[i - 1].id) && (
+                <li className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-emerald-600">
+                  <span className="h-px flex-1 bg-emerald-500/30" />
+                  <LiveDot className="scale-75" />
+                  {tx.live}
+                  <span className="h-px flex-1 bg-emerald-500/30" />
+                </li>
+              )}
               <ChatItem
-                key={m.id}
                 tx={tx}
                 chat={m}
                 mine={isMineChat(m, myIds)}
@@ -898,6 +957,7 @@ export const LivePublicChat: React.FC = () => {
                 }
                 onReported={(id) => setReported((prev) => new Set([...prev, id]))}
               />
+              </React.Fragment>
             ))}
           </ul>
         )}

@@ -102,6 +102,30 @@ export const publicChatService = {
     return res.data && typeof res.data === "object" ? res.data : null;
   },
 
+  /**
+   * POST chat/public/list/search: one page of public chat, newest first (pageNumber 0 = latest).
+   * No filters: scope and machine ids are null.
+   */
+  search: async (pageNumber: number, pageSize = 20): Promise<{ items: PublicChat[]; hasMore: boolean }> => {
+    const res = await apiClient<object, any>(
+      {
+        method: "POST",
+        url: "chat/public/list/search",
+        data: {
+          scope: null,
+          machineClassificationId: null,
+          machineSubClassificationId: null,
+          machineModelId: null,
+          pageRequest: { pageNumber, pageSize, sortBy: "id", sortDirection: "DESC" },
+        },
+      },
+      true
+    );
+    const items = asList<PublicChat>(res.data).filter((c) => c && typeof c.id === "number");
+    const total = Number(res.data?.apiPageRequest?.totalElements);
+    return { items, hasMore: Number.isFinite(total) && total > 0 ? (pageNumber + 1) * pageSize < total : items.length >= pageSize };
+  },
+
   /** POST chat/public/list/mine: this account's own messages, newest first. */
   listMine: async (pageSize = 50): Promise<PublicChat[]> => {
     const res = await apiClient<object, unknown>(
