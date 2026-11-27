@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
-import { CountBadge } from "@/materials/ui";
+import { BadgeTone, CountBadge } from "@/materials/ui";
 
 type Icon = React.ComponentType<{ className?: string }>;
-type Tone = "alert" | "good";
+type Tone = BadgeTone;
 
 export interface NavItem {
   label: string;

@@ -22,12 +22,11 @@ import {
   FileSignature,
 } from "lucide-react";
 import { useMT } from "@/materials/text";
-import { useActiveMaterialContracts, usePendingQuoteRequests } from "@/materials/api";
+import { useNavCounts } from "@/components/layout/useNavCounts";
 import { NavEntry, NavTree } from "@/components/layout/NavTree";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGetMyAccountDetail } from "@/services/api/queries/useAccountQueries";
-import { useActiveRentRequestCount } from "@/services/api/queries/useRentRequestQueries";
 import { SupportModal } from "@/components/support/SupportModal";
 
 interface SidebarProps {
@@ -44,9 +43,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const { t } = useLanguage();
   const mt = useMT();
-  const { data: pendingQuotes = 0 } = usePendingQuoteRequests();
-  const { data: activeContracts = 0 } = useActiveMaterialContracts();
-  const { data: activeRentals = 0 } = useActiveRentRequestCount();
+  const c = useNavCounts();
   const { data: account } = useGetMyAccountDetail();
   const navigate = useNavigate();
   const [isSupportOpen, setIsSupportOpen] = useState(false);
@@ -68,24 +65,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       label: mt.nav.machineRentals,
       icon: Truck,
-      badge: activeRentals,
-      badgeTone: "good",
+      badge: c.requests.n,
+      badgeTone: c.requests.tone,
       children: [
-        { label: t.nav.projects, path: "/projects", icon: FolderKanban },
-        { label: t.nav.requests, path: "/requests", icon: ClipboardList, badge: activeRentals, badgeTone: "good" },
-        { label: t.nav.contracts, path: "/contracts", icon: FileText },
+        { label: t.nav.projects, path: "/projects", icon: FolderKanban, badge: c.projects.n, badgeTone: c.projects.tone },
+        { label: t.nav.requests, path: "/requests", icon: ClipboardList, badge: c.requests.n, badgeTone: c.requests.tone },
+        { label: t.nav.contracts, path: "/contracts", icon: FileText, badge: c.contracts.n, badgeTone: c.contracts.tone },
       ],
     },
     {
       label: mt.nav.group,
       icon: Boxes,
-      badge: activeContracts,
-      badgeTone: "good",
+      badge: c.quoteRequests.n || c.materialContracts.n,
+      badgeTone: c.quoteRequests.n ? c.quoteRequests.tone : c.materialContracts.tone,
       children: [
-        { label: mt.nav.requests, path: "/material-requests", icon: Package },
+        { label: mt.nav.requests, path: "/material-requests", icon: Package, badge: c.materialRequests.n, badgeTone: c.materialRequests.tone },
         { label: mt.nav.quotes, path: "/material-quotations", icon: Tag },
-        { label: mt.nav.quoteRequests, path: "/quotation-requests", icon: Inbox, badge: pendingQuotes },
-        { label: mt.nav.contracts, path: "/material-contracts", icon: FileSignature, badge: activeContracts, badgeTone: "good" },
+        { label: mt.nav.quoteRequests, path: "/quotation-requests", icon: Inbox, badge: c.quoteRequests.n, badgeTone: c.quoteRequests.tone },
+        { label: mt.nav.contracts, path: "/material-contracts", icon: FileSignature, badge: c.materialContracts.n, badgeTone: c.materialContracts.tone },
       ],
     },
     { label: t.nav.reports, path: "/reports", icon: BarChart3 },
