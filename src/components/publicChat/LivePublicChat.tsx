@@ -140,6 +140,65 @@ const TEXT = {
     yes: "አዎ",
     no: "አይ",
   },
+  zh: {
+    button: "公共实时聊天",
+    short: "实时聊天",
+    title: "公共实时聊天",
+    open: "打开公共实时聊天",
+    close: "最小化",
+    live: "在线",
+    connecting: "连接中...",
+    offline: "已离线，正在重试...",
+    emptyTitle: "暂无消息",
+    emptyText: "成为第一个发言的人。新消息发布后会立即显示在这里。",
+    guest: "访客",
+    you: "您",
+    edited: "已编辑",
+    justNow: "刚刚",
+    minAgo: "{n} 分钟前",
+    replyTo: "回复 {name}",
+    replyingTo: "正在回复 {name}",
+    refMissing: "原消息不可用。",
+    showOriginal: "显示完整消息",
+    showLess: "收起",
+    loadEarlier: "加载更早的消息",
+    earlier: "更早的消息",
+    soundOn: "开启消息提示音",
+    soundOff: "静音消息提示音",
+    scopeLabel: "话题",
+    scopeRequired: "请先选择一个话题。",
+    scopes: { sale: "出售", rent: "出租", info: "资讯", discussion: "讨论", other: "其他" } as Record<string, string>,
+    machineLabel: "设备（选填）",
+    machinePlaceholder: "搜索类别、类型或型号...",
+    machineNone: "没有匹配项。",
+    machineLoading: "正在加载设备...",
+    kindCategory: "类别",
+    kindSub: "类型",
+    kindModel: "型号",
+    clear: "清除",
+    messagePlaceholder: "输入消息...",
+    messageRequired: "请先输入消息。",
+    tooLong: "最多 500 个字符。",
+    post: "发布",
+    posting: "发布中...",
+    postFailed: "无法发布消息。",
+    reply: "回复",
+    edit: "编辑",
+    save: "保存",
+    cancel: "取消",
+    editFailed: "无法保存更改。",
+    remove: "删除",
+    removeAsk: "确定删除此消息？",
+    removed: "消息已删除。",
+    removeFailed: "无法删除消息。",
+    report: "举报",
+    reportAsk: "向 Fetann 举报此消息？",
+    reported: "感谢反馈，该消息已被举报。",
+    reportedShort: "已举报",
+    reportFailed: "无法举报此消息。",
+    yes: "是",
+    no: "否",
+  },
 };
 type Text = typeof TEXT.en;
 
@@ -730,7 +789,7 @@ const Composer: React.FC<{
  */
 export const LivePublicChat: React.FC = () => {
   const { lang } = useLanguage();
-  const tx = TEXT[lang === "am" ? "am" : "en"];
+  const tx = TEXT[lang] ?? TEXT.en;
   const [open, setOpen] = useState(false);
   const [byId, setById] = useState<Map<number, PublicChat>>(() => new Map());
   const [myIds, setMyIds] = useState<Set<number>>(() => new Set());
@@ -865,7 +924,7 @@ export const LivePublicChat: React.FC = () => {
     if (mins < 1) return tx.justNow;
     if (mins < 60) return tx.minAgo.replace("{n}", String(mins));
     const sameDay = new Date().toDateString() === d.toDateString();
-    return d.toLocaleString(lang === "am" ? "am-ET" : undefined, sameDay ? { hour: "2-digit", minute: "2-digit" } : { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    return d.toLocaleString(lang === "am" ? "am-ET" : lang === "zh" ? "zh-CN" : undefined, sameDay ? { hour: "2-digit", minute: "2-digit" } : { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   };
 
   const statusText = live ? tx.live : connection === "connecting" ? tx.connecting : tx.offline;

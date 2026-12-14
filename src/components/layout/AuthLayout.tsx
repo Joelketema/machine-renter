@@ -69,6 +69,17 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
           >
             አማ
           </button>
+          <button
+            type="button"
+            onClick={() => setLang("zh")}
+            className={`px-2.5 py-1 rounded-lg transition-colors ${
+              lang === "zh"
+                ? "bg-primary text-white"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            中文
+          </button>
         </div>
 
         <ThemeToggle />

@@ -21,6 +21,7 @@ type Audience = "OWNER" | "RENTER" | "SUPPLIER";
 const TEXT = {
   en: { heading: "Announcements", close: "Close", more: "Read more", less: "Show less", showMore: (n: number) => `Show ${n} more` },
   am: { heading: "ማስታወቂያዎች", close: "ዝጋ", more: "ተጨማሪ ያንብቡ", less: "ያነሰ አሳይ", showMore: (n: number) => `ተጨማሪ ${n} አሳይ` },
+  zh: { heading: "公告", close: "关闭", more: "展开更多", less: "收起", showMore: (n: number) => `再显示 ${n} 条` },
 };
 
 const VISIBLE = 3;
@@ -161,7 +162,7 @@ export const PublicNotices: React.FC<{ audience: Audience }> = ({ audience }) =>
             notice={{ ...n, title: n.title || "", message: n.message || "" }}
             onClose={() => close(n.id)}
             text={text}
-            locale={lang === "am" ? "am-ET" : "en-US"}
+            locale={lang === "am" ? "am-ET" : lang === "zh" ? "zh-CN" : "en-US"}
           />
         ))}
       </ul>

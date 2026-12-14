@@ -91,7 +91,8 @@ export const formatDate = (value?: string | null, lang = "en") => {
   if (!value) return "—";
   const d = new Date(value);
   if (isNaN(d.getTime())) return value;
-  return d.toLocaleDateString(lang === "am" ? "am-ET" : "en-GB", { year: "numeric", month: "short", day: "numeric" });
+  const locale = lang === "am" ? "am-ET" : lang === "zh" ? "zh-CN" : "en-GB";
+  return d.toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" });
 };
 
 // Requests can be changed while owners haven't priced them yet, and cancelled until they're confirmed.
